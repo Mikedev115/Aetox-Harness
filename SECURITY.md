@@ -38,8 +38,8 @@ channel — no details, no steps, no proof of concept — and we will open one w
   is meant to refuse.
 - **MCP and skills** — installing or running one that reaches further than its declared tools, or a skill
   body that can act on the machine when the user only asked it to describe something.
-- **The mobile link** — pairing, the Tailscale HTTPS check, or anything that lets a device other than the
-  paired one reach the PC.
+- **The mobile link** — pairing, the transport check (Tailscale's HTTPS, or the LAN certificate the
+  phone pins from the QR), or anything that lets a device other than the paired one reach the PC.
 - **The update path** — making Aetox install or run something other than its own signed release.
 - **The engine over SSH** — a connection that is not the one the user configured.
 
