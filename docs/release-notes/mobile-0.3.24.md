@@ -30,5 +30,5 @@ Android 10 ขึ้นไป · ติดตั้งทับ 0.3.22 ได้
 - `npm --prefix mobile run build:android` ผ่าน: gradle unit tests, lint และตรวจลายเซ็น v2
 - `apksigner verify` ผ่าน cert SHA-256 `c6330d76ba48be84e4b7bbbc3928a6ee486fb234ae46012c78c6f8423ee7fb5b` (คีย์เดิม)
 - ฝั่ง PC: `go test ./desktop` (โหมด LAN, การถอดเส้นทาง Tailscale Serve, กุญแจที่ห่อไว้, การ pin) และ `go test ./internal/mobilelink` ผ่าน
-- APK 8,803,226 ไบต์ · SHA-256 `8610601f9183d34afc8d26464e8189f86dfffc61d83401c3d0b786d08e123c28`
+- APK 8,803,226 ไบต์ · SHA-256 `0ac520ce97b2f3b7948cd46c6bfeaf7cbd0baf2020af88486e208f0a5a095f4d`
 - **ยังไม่ได้กดบนมือถือจริง** — การจับคู่ผ่าน QR และการใช้งานในโหมด LAN ยังไม่ได้เห็นด้วยตา
