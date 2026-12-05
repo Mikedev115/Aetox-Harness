@@ -1,9 +1,9 @@
 {
-    "version": "1.11.52",
+    "version": "1.11.53",
     "description": "Aetox — AI agent desktop: architecture that expands any model's capability (image/video OCR, offline speech transcription, agent-driven browser)",
     "homepage": "https://github.com/Mikedev115/Aetox-Harness",
     "license": "Proprietary",
-    "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.52/aetox-windows-amd64-portable.zip",
+    "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.53/aetox-windows-amd64-portable.zip",
     "hash": "F1D196114F8C2771670C072DA910BA6596840714BE3FB7BD10712BB871BA11C4",
     "shortcuts": [
         ["aetox.exe", "Aetox"]
