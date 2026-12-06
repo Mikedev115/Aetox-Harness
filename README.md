@@ -225,7 +225,7 @@ A context-management architecture that lets the agent extend what it can do, wit
 - A specialised tool is kept as an index; the real detail loads only when it is called
 - A tool's token cost drops by up to 10×
 - Tools can be added freely, without swelling the context
-- Skills and specialised commands: 54 skills and 37 `/commands` ship with it, and the system names them — a line
+- Skills and specialised commands: 55 skills and 37 `/commands` ship with it, and the system names them — a line
   each in the prompt, the body only when a job opens it
 - 152 MCP servers wait on a shelf, half of them labelled with what they cost in tokens before you install one;
   a server adds names, not a whole set of schemas
