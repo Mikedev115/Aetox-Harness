@@ -24,4 +24,7 @@ Android 10 ขึ้นไป · ติดตั้งทับ 0.3.27 ได้
 
 ## สถานะการทดสอบ
 
-- APK ใหม่จะถูกบิลด์ด้วย `npm --prefix mobile run build:android` (gradle unit tests, `lintDebug`, `assembleDebug`, ตรวจลายเซ็น) ขนาดและ SHA-256 เขียนไว้ในบันทึกนี้หลังบิลด์เสร็จจริง
+- `npm --prefix mobile run build:android` ผ่าน: gradle unit tests, `lintDebug`, `assembleDebug` และตรวจลายเซ็น
+- `apksigner verify --print-certs`: cert SHA-256 `c6330d76ba48be84e4b7bbbc3928a6ee486fb234ae46012c78c6f8423ee7fb5b` (คีย์เดิม) · versionName 0.3.28 · versionCode 31
+- APK 8,878,130 ไบต์ · SHA-256 `e4b7da06e3ca75b04ab4f6e0cdb360d0fa898a4e48f4480b393dff4b8c7c996b`
+- **ยังไม่ได้กดบนมือถือจริง**
