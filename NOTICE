@@ -1,0 +1,23 @@
+Aetox
+Copyright 2026 Chayapol Promsavana (Mike)
+https://github.com/Mikedev115/Aetox-Harness
+
+Aetox is proprietary software. It is free to install and use, and its source
+code is published so that it can be read and audited, but it may not be
+modified, redistributed, rebranded, or sold. See the LICENSE file for the full
+terms.
+
+"Aetox" and the Aetox logo are trademarks of Chayapol Promsavana and are not
+licensed for use by anyone else.
+
+Your own skills, agents, prompts, configuration, and MCP servers are yours.
+Writing them, distributing them, and selling them is expressly permitted
+(LICENSE section 4).
+
+Third-party components included in this software are listed with their
+licences in THIRD-PARTY-NOTICES.md. Those components remain under their own
+terms; nothing in the Aetox licence restricts your rights in them.
+
+Releases up to and including v0.7.1 were licensed under MIT, and v0.8.0
+through v1.2.4 under the Apache License 2.0. Those releases keep those terms
+permanently.
