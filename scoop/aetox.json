@@ -4,7 +4,7 @@
     "homepage": "https://github.com/Mikedev115/Aetox-Harness",
     "license": "Proprietary",
     "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.69/aetox-windows-amd64-portable.zip",
-    "hash": "790EFC2C0F5952AF142A7A99183E787B5C9BD2C4B50F8FF5B883D1C1003B858B",
+    "hash": "5CA05FDF98CA970A69145B5F65FCEBE7876DBDF178F51E6D13FE823A597C8F7E",
     "shortcuts": [
         ["aetox.exe", "Aetox Harness"]
     ],

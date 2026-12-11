@@ -4,7 +4,7 @@
     "homepage": "https://github.com/Mikedev115/Aetox-Harness",
     "license": "Proprietary",
     "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.69/aetox-cli-windows-amd64.zip",
-    "hash": "7493A17945584B07B0484FEBB93C43FB1820EC2E7BD7D39ACBCE2E5651C309D3",
+    "hash": "D48338FE892D33FFD5420765075654092E68325E197FB162D24C6436040C1CEC",
     "bin": "aetox.exe",
     "notes": "Uses the engine of the Aetox app when the app is installed on this machine (one engine per data folder), else the engine that comes with this package. Keys, sessions and memory are the app's (%APPDATA%\\aetox). First run with no model chosen asks for a provider; `aetox login codex` signs in instead of a key.",
     "checkver": "github",
