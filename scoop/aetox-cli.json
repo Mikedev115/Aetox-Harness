@@ -1,14 +1,14 @@
 {
-    "version": "1.11.83",
+    "version": "1.11.84",
     "description": "Aetox in the terminal — the coding desk as a full-screen console (`aetox`), or one turn with the answer on stdout (`aetox chat \"goal\"`)",
     "homepage": "https://github.com/Mikedev115/Aetox-Harness",
     "license": "Proprietary",
-    "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.83/aetox-cli-windows-amd64.zip",
+    "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.84/aetox-cli-windows-amd64.zip",
     "hash": "25C2115D09D6D5A3C01F2AD37C7198377D6186CF01464CDE62C10D08E46AA15B",
     "bin": "aetox.exe",
     "notes": "Uses the engine of the Aetox app when the app is installed on this machine (one engine per data folder), else the engine that comes with this package. Keys, sessions and memory are the app's (%APPDATA%\\aetox). First run with no model chosen asks for a provider; `aetox login codex` signs in instead of a key.",
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.83/aetox-cli-windows-amd64.zip"
+        "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.84/aetox-cli-windows-amd64.zip"
     }
 }
