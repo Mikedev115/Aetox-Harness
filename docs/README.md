@@ -33,5 +33,5 @@
 | สัญญาอนุญาต · Licence | [LICENSE](../LICENSE) · [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) |
 | สนับสนุนโปรเจกต์ · Support | [SPONSOR.md](../SPONSOR.md) |
 | แจ้งบั๊ก · Bug reports | ในแอป: ตั้งค่า › เกี่ยวกับ กรอกเวอร์ชันกับ log ให้เอง · หรือ [issues](https://github.com/Mikedev115/Aetox-Harness/issues) |
-| ชุมชน · Community | [กลุ่ม Facebook](https://www.facebook.com/share/g/1BnXC5EiWg/) |
+| ชุมชน · Community | [กลุ่ม Facebook](https://www.facebook.com/share/g/19zWFutHo1/) |
 | ข่าวและประกาศรุ่น · News | [Discussions](https://github.com/Mikedev115/Aetox-Harness/discussions) · [Releases](https://github.com/Mikedev115/Aetox-Harness/releases) |
