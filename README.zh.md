@@ -197,7 +197,7 @@ Aetox Harness 是运行在你电脑上的 AI 工作环境 —— 把模型、技
 
 harness 是模型的工作台，skill 是摆在上面的说明书。两边指向同一处，agent 才会在该用的时候拿起对的那本；描述打架，它就会拿错本子，或者明明有对的也不拿。
 
-一套管理上下文的架构：让 Agent 扩大自己的能力，而不必时时刻刻背着每一个细节。
+Aetox 采用 **progressive disclosure** —— [Agent Skills 标准](https://agentskills.io/specification#progressive-disclosure)所依据的原则 —— 从 Skill 延伸到 Tool 和记忆：名字和一行摘要留在 prompt 里，正文在任务打开它时才加载。工具一侧就是 Claude Code 以 [tool search](https://code.claude.com/docs/en/agent-sdk/tool-search) 提供的做法；记忆一侧是 Anthropic 所说的 [hybrid just-in-time](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) 模型 —— 个人档案随每次请求发出，分支在消息包含它的词时才加载。
 
 - 专用 Tool 以索引保存，真正的内容只在调用时才加载
 - 单个 Tool 的 token 消耗最多降低 10 倍
@@ -266,8 +266,7 @@ Aetox 没有让模型变聪明的魔法 —— 它按架构把模型的能力榨
 
 我们的上下文架构不是从「怎么省 token」出发，而是从「这一轮模型真正需要知道什么」出发。
 系统知道的东西会被映射成自己的结构 —— 分成类别，作为节点彼此相连 —— 运行时只发送这项活真正用到的地方。
-prompt 按每一项活重新组装，不是一开始就整块发出，也不会处理这项活用不到的部分：与请求无关时，你的个人资料不会跟着走。
-记忆、技能和 MCP 全部建立在同一套架构之下。
+prompt 按每一项活重新组装，不是一开始就整块发出，也不会处理这项活用不到的部分 —— 你的个人资料随每次请求发出，其余的东西（分支、路线、某天的笔记）只在任务需要时才打开。记忆、技能和 MCP 全部建立在同一套架构之下。
 
 技能正文和工具 schema 不会一次发出。模型看到的是一个只有名字的架子，真打开时才为正文付费，
 所以五十个技能和一个技能同价；增加一个 MCP 服务器增加的是名字，不是整套 schema。

@@ -220,7 +220,11 @@ None of it enlarges what rides on every round: names on the shelf, bodies on dem
 
 The harness is the model's workbench; a skill is the manual that sits on it. When the two descriptions point the same way, the agent picks the right manual at the right moment. When they disagree, it carries the wrong one — or none at all, with the right one still on the shelf.
 
-A context-management architecture that lets the agent extend what it can do, without carrying every detail all the time.
+Aetox applies **progressive disclosure** — the principle the [Agent Skills standard](https://agentskills.io/specification#progressive-disclosure)
+is built on — beyond skills to tools and memory: a name and a one-line summary sit in the prompt, and the body loads
+when a job opens it. On the tool side this is the same move Claude Code ships as [tool search](https://code.claude.com/docs/en/agent-sdk/tool-search);
+on the memory side it is the [hybrid just-in-time](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+model Anthropic describes — the profile rides with every request, and a branch loads on the words that call for it.
 
 - A specialised tool is kept as an index; the real detail loads only when it is called
 - A tool's token cost drops by up to 10×
@@ -298,8 +302,9 @@ matters just as much**.
 Our context architecture does not start from the question "how do we save tokens", but from "what does the model
 actually need to know this round". What the system knows is mapped into a structure of its own — grouped into
 categories, held as nodes linked to each other — and a run sends only the points a job touches. The prompt is
-assembled per job, never handed over whole at the start, and nothing is processed that the job does not need: your
-profile does not ride along on unrelated requests. Memory, skills and MCP all sit under that one architecture.
+assembled per job, never handed over whole at the start, and nothing is processed that the job does not need — your
+profile rides with every request, and what the system knows beyond it — a branch, a route, a day's note — opens only
+when the job calls for it. Memory, skills and MCP all sit under that one architecture.
 
 A skill's body and a tool's schema are never sent up front. The model sees a shelf of names and pays for a body only
 when it opens one, so fifty skills cost what five cost, and adding an MCP server adds names, not a whole set of
