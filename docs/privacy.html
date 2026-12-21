@@ -83,7 +83,7 @@ footer{margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); co
     <button class="lang-btn" data-lang-toggle aria-label="Switch language">TH</button>
   </div>
   <h1 data-i18n="pv_title">Privacy Policy</h1>
-  <p class="date" data-i18n="pv_last">Last updated 24 August 2026</p>
+  <p class="date" data-i18n="pv_last">Last updated 20 December 2026</p>
 </header>
 
 <div class="card">
@@ -164,6 +164,15 @@ of that problem and the relevant part of the log.</p>
       would rather not publish before you send it.</li>
 </ul>
 
+<h2 data-i18n="pv_mob_title">Aetox Mobile on Android</h2>
+<p data-i18n="pv_mob_p1">The Android app is a window onto Aetox running on your own computer. It connects only to the PC you paired with it — over your local network, Tailscale, or the address you typed — and the developer receives nothing from it.</p>
+<ul>
+  <li data-i18n="pv_mob_1"><strong>On your phone:</strong> the PC address and pairing key, your app settings and drafts, and the files you chose to download under <code>Downloads/Aetox</code>. The conversations stay on your PC. Uninstalling the app removes what it kept on the phone.</li>
+  <li data-i18n="pv_mob_2"><strong>Permissions, only when you use them:</strong> the microphone for voice chat, the camera for photos and the pairing QR, and notifications for a run in progress, a finished turn or a question the agent asks. Geolocation stays off.</li>
+  <li data-i18n="pv_mob_3"><strong>QR scanning</strong> uses Google's code scanner in Google Play services, which reads the code on the phone; the developer receives nothing from it.</li>
+  <li data-i18n="pv_mob_4"><strong>Updates</strong> come from Google Play, which sees the version installed. The GitHub test APK instead checks a small version manifest on GitHub, as the desktop does.</li>
+</ul>
+
 <h2 data-i18n="pv_all_title">For everyone</h2>
 <p data-i18n="pv_all_p1">Aetox is a computer assistant for anyone who can use a computer. There is no age limit, and
 no personal data is collected from any user, whatever their age.</p>
@@ -186,7 +195,7 @@ the internet. A young child should have an adult nearby, the same as with any br
 window.AETOX_I18N = {
   th: {
     pv_title: "นโยบายความเป็นส่วนตัว",
-    pv_last: "ปรับปรุงล่าสุด 24 สิงหาคม 2026",
+    pv_last: "ปรับปรุงล่าสุด 20 ธันวาคม 2026",
     pv_lede: "<strong>สรุปหนึ่งบรรทัด:</strong> Aetox ทำงานบนเครื่องของคุณ ผู้พัฒนาไม่มีเซิร์ฟเวอร์ที่รับบทสนทนา ไฟล์ หรือคีย์ของคุณ และไม่มีการเก็บสถิติการใช้งานใด ๆ ทั้งสิ้น",
     pv_no_title: "สิ่งที่ Aetox ไม่ทำ",
     pv_no_1: "ไม่ส่งสถิติการใช้งานของคุณออกจากเครื่อง สถิติมีอยู่ แต่อยู่กับคุณ ดูหัวข้อถัดไป",
@@ -221,6 +230,12 @@ window.AETOX_I18N = {
     pv_c6_p2: "สองข้อที่ควรรู้ก่อนกดส่ง",
     pv_c6_li1: "ไม่มีอะไรถูกส่งจนกว่าคุณจะกดปุ่มส่งบนหน้า GitHub ด้วยตัวเอง Aetox แค่เปิดหน้าที่กรอกไว้ให้ คุณจึงเห็นข้อความทั้งหมดก่อนเสมอ และแก้หรือปิดทิ้งได้",
     pv_c6_li2: "<strong>ประเด็นบน GitHub เป็นสาธารณะ</strong> และรายละเอียดที่กรอกมาให้อาจมีชื่อไฟล์ เส้นทางโฟลเดอร์ หรือค่าที่ส่งให้เครื่องมือของคุณติดมาด้วย ควรอ่านแล้วลบส่วนที่ไม่อยากเปิดเผยออกก่อนส่ง",
+    pv_mob_title: "Aetox Mobile บน Android",
+    pv_mob_p1: "แอป Android เป็นหน้าต่างไปยัง Aetox ที่รันอยู่บนคอมพิวเตอร์ของคุณเอง ต่อเฉพาะกับเครื่องที่คุณจับคู่ไว้ — ผ่านเครือข่ายในบ้าน, Tailscale หรือที่อยู่ที่คุณพิมพ์ — และผู้พัฒนาไม่ได้รับอะไรจากแอปเลย",
+    pv_mob_1: "<strong>ในมือถือ:</strong> ที่อยู่คอมกับคีย์จับคู่ การตั้งค่าแอปและฉบับร่าง และไฟล์ที่คุณเลือกดาวน์โหลดไว้ใต้ <code>Downloads/Aetox</code> ส่วนบทสนทนาอยู่บนคอมของคุณ ถอนการติดตั้งแอปแล้วข้อมูลที่แอปเก็บในเครื่องจะหายไป",
+    pv_mob_2: "<strong>สิทธิ์ ขอเมื่อใช้:</strong> ไมโครโฟนสำหรับคุยด้วยเสียง กล้องสำหรับรูปและ QR จับคู่ และการแจ้งเตือนสำหรับงานที่กำลังรัน เทิร์นที่จบ หรือคำถามที่เอเจนถาม ส่วนตำแหน่งที่ตั้งปิดไว้",
+    pv_mob_3: "<strong>สแกน QR</strong> ใช้ตัวสแกนโค้ดของ Google ใน Google Play services อ่านบนเครื่อง ผู้พัฒนาไม่ได้รับภาพนั้น",
+    pv_mob_4: "<strong>อัปเดต</strong> มาจาก Google Play ซึ่งเห็นรุ่นที่ติดตั้งอยู่ ส่วน APK ทดสอบจาก GitHub จะตรวจไฟล์ manifest รุ่นบน GitHub เหมือนฝั่งเดสก์ท็อป",
     pv_all_title: "ทุกเพศทุกวัย",
     pv_all_p1: "Aetox เป็นผู้ช่วยบนคอมพิวเตอร์สำหรับทุกคน ใครใช้คอมพิวเตอร์เป็นก็ใช้ได้ ไม่มีการจำกัดอายุ และไม่มีการเก็บข้อมูลส่วนตัวจากผู้ใช้คนไหนทั้งสิ้น ไม่ว่าอายุเท่าไร",
     pv_all_p2: "ข้อเดียวที่ผู้ปกครองควรรู้: เอเจนเปิดหน้าเว็บได้ตามที่ผู้ใช้สั่ง ซึ่งหมายถึงเว็บอะไรก็ได้บนอินเทอร์เน็ต เด็กเล็กจึงควรมีผู้ใหญ่อยู่ด้วย เหมือนกับตอนใช้เบราว์เซอร์ทั่วไป",
