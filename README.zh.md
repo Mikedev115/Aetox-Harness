@@ -74,7 +74,7 @@ Aetox Harness 是运行在你电脑上的 AI 工作环境 —— 把模型、技
 </p>
 
 <p align="center">
-  <a href="https://mikedev115.github.io/Aetox-landing/">网站</a> ·
+  <a href="https://aetox-landing.pages.dev/">网站</a> ·
   <a href="docs/release-notes/">更新内容</a> ·
   <a href="docs/reports/README.md">测评报告</a> ·
   <a href="README.md">English</a> ·
@@ -82,7 +82,7 @@ Aetox Harness 是运行在你电脑上的 AI 工作环境 —— 把模型、技
 </p>
 
 <p align="center">
-  <a href="https://mikedev115.github.io/Aetox-landing/assets/hero-en.mp4"><img src="docs/assets/readme-hero-en.gif" alt="一个建站任务在 Aetox 里变成计划、工具步骤和做好的页面" width="1008"></a>
+  <a href="https://aetox-landing.pages.dev/assets/hero-en.mp4"><img src="docs/assets/readme-hero-en.gif" alt="一个建站任务在 Aetox 里变成计划、工具步骤和做好的页面" width="1008"></a>
 </p>
 
 *真实应用的操作录像，不是测评跑分。*
@@ -225,7 +225,7 @@ skill 是引导，不是枷锁。它既不规定，也不限制：它给模型�
 
 在哪里运行由你决定，模型也是你的：31 个 provider，云端和本地，模型列表在运行时向 provider 询问，
 所以新模型不用等 Aetox 发新版。今天全部都在你的电脑上跑。
-[全部 provider](https://mikedev115.github.io/Aetox-landing/features/#models)
+[全部 provider](https://aetox-landing.pages.dev/features/#models)
 
 ## 测评结果
 
@@ -301,11 +301,11 @@ prompt 按每一项活重新组装，不是一开始就整块发出，也不会�
 
 | | 做什么 | 更多 |
 |:---|:---|:---|
-| **开发者** | Agent 模式替你推进整个项目；Editor 模式让你自己写、它在旁边帮。语言服务器、Git、真实终端 | [代码](https://mikedev115.github.io/Aetox-landing/features/#code) |
-| **助手** | 会议、收据、资料检索和原始数据，变成能打开的文件：摘要、Excel、Word、PowerPoint | [助手](https://mikedev115.github.io/Aetox-landing/features/#assistant) |
-| **团队** | 把整件事交给现成的团队，看见谁做了什么、交回了什么、花了多少 | [团队](https://mikedev115.github.io/Aetox-landing/features/#teams) |
-| **剪辑室** | 长视频变短片，带字幕，之后还能继续剪 | [剪辑室](https://mikedev115.github.io/Aetox-landing/features/#studio) |
-| **手机** | 在 Android 或 iPhone 上用自己的 PC 上的 Aetox；密钥不离开 PC | [手机设置](https://mikedev115.github.io/Aetox-landing/download/#mobile-preview) |
+| **开发者** | Agent 模式替你推进整个项目；Editor 模式让你自己写、它在旁边帮。语言服务器、Git、真实终端 | [代码](https://aetox-landing.pages.dev/features/#code) |
+| **助手** | 会议、收据、资料检索和原始数据，变成能打开的文件：摘要、Excel、Word、PowerPoint | [助手](https://aetox-landing.pages.dev/features/#assistant) |
+| **团队** | 把整件事交给现成的团队，看见谁做了什么、交回了什么、花了多少 | [团队](https://aetox-landing.pages.dev/features/#teams) |
+| **剪辑室** | 长视频变短片，带字幕，之后还能继续剪 | [剪辑室](https://aetox-landing.pages.dev/features/#studio) |
+| **手机** | 在 Android 或 iPhone 上用自己的 PC 上的 Aetox；密钥不离开 PC | [手机设置](https://aetox-landing.pages.dev/download/#mobile-preview) |
 | **CLI** | 终端里的「代码」工作台，与应用共用密钥、对话和记忆 | [安装](#安装) |
 
 界面支持**英文、泰文和中文**。
@@ -345,7 +345,7 @@ prompt 按每一项活重新组装，不是一开始就整块发出，也不会�
 - **靠什么保证** —— 这些是 Aetox 自己代码里的检查，不是操作系统的沙箱。如果机器上有不能丢的数据，
   给 Aetox 单独的 API key，并放在虚拟机或 Windows Sandbox 里跑。
 
-[安全细节](https://mikedev115.github.io/Aetox-landing/safety/) · 发现安全问题？[SECURITY.md](SECURITY.md) 说明如何私下报告
+[安全细节](https://aetox-landing.pages.dev/safety/) · 发现安全问题？[SECURITY.md](SECURITY.md) 说明如何私下报告
 
 ## 由来
 

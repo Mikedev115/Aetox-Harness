@@ -74,7 +74,7 @@ Aetox harness คือสภาพแวดล้อมที่ทำให้
 </p>
 
 <p align="center">
-  <a href="https://mikedev115.github.io/Aetox-landing/th/">เว็บไซต์</a> ·
+  <a href="https://aetox-landing.pages.dev/th/">เว็บไซต์</a> ·
   <a href="docs/release-notes/">มีอะไรใหม่</a> ·
   <a href="docs/reports/README.md">รายงานผลวัด</a> ·
   <a href="README.md">English</a> ·
@@ -82,7 +82,7 @@ Aetox harness คือสภาพแวดล้อมที่ทำให้
 </p>
 
 <p align="center">
-  <a href="https://mikedev115.github.io/Aetox-landing/assets/hero-th.mp4"><img src="docs/assets/readme-hero-en.gif" alt="งานทำเว็บหนึ่งชิ้นใน Aetox กลายเป็นแผน ขั้นตอนของเครื่องมือ และหน้าเว็บที่เสร็จแล้ว" width="1008"></a>
+  <a href="https://aetox-landing.pages.dev/assets/hero-th.mp4"><img src="docs/assets/readme-hero-en.gif" alt="งานทำเว็บหนึ่งชิ้นใน Aetox กลายเป็นแผน ขั้นตอนของเครื่องมือ และหน้าเว็บที่เสร็จแล้ว" width="1008"></a>
 </p>
 
 *คลิปสาธิตจากแอปจริง ไม่ใช่ผลทดสอบ*
@@ -233,7 +233,7 @@ Aetox ใช้ **progressive disclosure** — หลักการของ[�
 
 ส่วนที่รันเป็นทางเลือกของคุณ และโมเดลก็เป็นของคุณ: 31 providers ทั้งคลาวด์และในเครื่อง ถามรายชื่อโมเดลจาก
 provider ตอนใช้งาน โมเดลใหม่จึงขึ้นเองโดยไม่ต้องรอ Aetox รุ่นใหม่ วันนี้งานทั้งหมดรันบนเครื่องคุณ
-[ดู provider ทั้งหมด](https://mikedev115.github.io/Aetox-landing/th/features/#models)
+[ดู provider ทั้งหมด](https://aetox-landing.pages.dev/th/features/#models)
 
 ## ผลที่วัดได้
 
@@ -306,11 +306,11 @@ Aetox ไม่ได้มีมนตร์วิเศษที่ทำใ�
 
 | | ทำอะไร | ดูต่อ |
 |:---|:---|:---|
-| **นักพัฒนา** | โหมด Agent ทำงานทั้งโปรเจกต์ให้ โหมด Editor ให้คุณเขียนเองโดยมีตัวช่วย มี language server, Git และเทอร์มินัลจริง | [โค้ด](https://mikedev115.github.io/Aetox-landing/th/features/#code) |
-| **ผู้ช่วย** | ประชุม ใบเสร็จ งานค้นข้อมูล และข้อมูลดิบ กลายเป็นไฟล์ที่เปิดใช้ได้ ทั้งสรุป Excel Word และ PowerPoint | [ผู้ช่วย](https://mikedev115.github.io/Aetox-landing/th/features/#assistant) |
-| **ทีม** | ส่งงานทั้งก้อนให้ทีมสำเร็จรูป เห็นว่าใครทำอะไร ส่งอะไรกลับมา และใช้เงินไปเท่าไร | [ทีม](https://mikedev115.github.io/Aetox-landing/th/features/#teams) |
-| **สตูดิโอ** | วิดีโอยาวกลายเป็นคลิปสั้นพร้อมซับ แล้วตัดต่อต่อเองได้ | [สตูดิโอ](https://mikedev115.github.io/Aetox-landing/th/features/#studio) |
-| **มือถือ** | ใช้ Aetox บน PC ผ่าน Android หรือ iPhone คีย์ไม่ออกจาก PC | [ตั้งค่ามือถือ](https://mikedev115.github.io/Aetox-landing/th/download/#mobile-preview) |
+| **นักพัฒนา** | โหมด Agent ทำงานทั้งโปรเจกต์ให้ โหมด Editor ให้คุณเขียนเองโดยมีตัวช่วย มี language server, Git และเทอร์มินัลจริง | [โค้ด](https://aetox-landing.pages.dev/th/features/#code) |
+| **ผู้ช่วย** | ประชุม ใบเสร็จ งานค้นข้อมูล และข้อมูลดิบ กลายเป็นไฟล์ที่เปิดใช้ได้ ทั้งสรุป Excel Word และ PowerPoint | [ผู้ช่วย](https://aetox-landing.pages.dev/th/features/#assistant) |
+| **ทีม** | ส่งงานทั้งก้อนให้ทีมสำเร็จรูป เห็นว่าใครทำอะไร ส่งอะไรกลับมา และใช้เงินไปเท่าไร | [ทีม](https://aetox-landing.pages.dev/th/features/#teams) |
+| **สตูดิโอ** | วิดีโอยาวกลายเป็นคลิปสั้นพร้อมซับ แล้วตัดต่อต่อเองได้ | [สตูดิโอ](https://aetox-landing.pages.dev/th/features/#studio) |
+| **มือถือ** | ใช้ Aetox บน PC ผ่าน Android หรือ iPhone คีย์ไม่ออกจาก PC | [ตั้งค่ามือถือ](https://aetox-landing.pages.dev/th/download/#mobile-preview) |
 | **CLI** | โต๊ะโค้ดในเทอร์มินัล ใช้คีย์ แชท และความจำร่วมกับแอป | [ติดตั้ง](#ติดตั้ง) |
 
 ส่วนต่อประสานรองรับ **อังกฤษ ไทย และจีน**
@@ -354,7 +354,7 @@ Aetox ไม่ได้มีมนตร์วิเศษที่ทำใ�
 - **อะไรเป็นตัวกัน** กฎพวกนี้เป็นการเช็กในโค้ดของ Aetox เอง ไม่ใช่ sandbox ของระบบปฏิบัติการ ถ้าเครื่องมีข้อมูลที่เสียไม่ได้
   ให้ใช้ API key แยกเฉพาะ Aetox และรันใน VM หรือ Windows Sandbox
 
-[รายละเอียดความปลอดภัย](https://mikedev115.github.io/Aetox-landing/th/safety/) · เจอช่องโหว่? [SECURITY.md](SECURITY.md) บอกวิธีแจ้งแบบส่วนตัว
+[รายละเอียดความปลอดภัย](https://aetox-landing.pages.dev/th/safety/) · เจอช่องโหว่? [SECURITY.md](SECURITY.md) บอกวิธีแจ้งแบบส่วนตัว
 
 ## ที่มา
 

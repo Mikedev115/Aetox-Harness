@@ -15,7 +15,7 @@
 | รองรับระบบไหน · Platforms | [PLATFORM-SUPPORT.md](../PLATFORM-SUPPORT.md) |
 | กำลังทำอะไรต่อ · Roadmap | [ROADMAP.md](../ROADMAP.md) |
 | ความเป็นส่วนตัว · Privacy | [privacy.html](https://mikedev115.github.io/Aetox-Harness/privacy.html) |
-| เว็บไซต์ · Website | [mikedev115.github.io/Aetox-landing](https://mikedev115.github.io/Aetox-landing/) |
+| เว็บไซต์ · Website | [aetox-landing.pages.dev](https://aetox-landing.pages.dev/) |
 
 ## ผลวัด · Measurements
 

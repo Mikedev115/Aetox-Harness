@@ -82,7 +82,7 @@ brilliance. The model is yours; whichever one you have.
 </p>
 
 <p align="center">
-  <a href="https://mikedev115.github.io/Aetox-landing/">Website</a> ·
+  <a href="https://aetox-landing.pages.dev/">Website</a> ·
   <a href="docs/release-notes/">What's new</a> ·
   <a href="docs/reports/README.md">Reports</a> ·
   <a href="README.th.md">ภาษาไทย</a> ·
@@ -90,7 +90,7 @@ brilliance. The model is yours; whichever one you have.
 </p>
 
 <p align="center">
-  <a href="https://mikedev115.github.io/Aetox-landing/assets/hero-en.mp4"><img src="docs/assets/readme-hero-en.gif" alt="A website task becomes a plan, tool steps and a finished page in Aetox" width="1008"></a>
+  <a href="https://aetox-landing.pages.dev/assets/hero-en.mp4"><img src="docs/assets/readme-hero-en.gif" alt="A website task becomes a plan, tool steps and a finished page in Aetox" width="1008"></a>
 </p>
 
 *Scripted walkthrough of the real app, not a benchmark run.*
@@ -258,7 +258,7 @@ about you.
 
 Where it runs is your choice, and so is the model: 31 providers, cloud and local, asked for their model lists at run
 time so a new model appears without a new Aetox. Today the whole of it runs on your machine.
-[Every provider](https://mikedev115.github.io/Aetox-landing/features/#models)
+[Every provider](https://aetox-landing.pages.dev/features/#models)
 
 ## Measured results
 
@@ -341,11 +341,11 @@ measurement of that split; it is not re-run on every release.
 
 | | What it does | More |
 |:---|:---|:---|
-| **Developer** | Agent mode works through your project; Editor mode lets you write while it helps. Language servers, Git, a real terminal | [Code](https://mikedev115.github.io/Aetox-landing/features/#code) |
-| **Assistant** | Meetings, receipts, research and data become files that open: summaries, Excel, Word, PowerPoint | [Assistant](https://mikedev115.github.io/Aetox-landing/features/#assistant) |
-| **Teams** | Hand a whole job to a ready-made team; see who did what, what each handed over and what it cost | [Teams](https://mikedev115.github.io/Aetox-landing/features/#teams) |
-| **Studio** | A long video becomes short clips with subtitles you keep editing | [Studio](https://mikedev115.github.io/Aetox-landing/features/#studio) |
-| **Phone** | Your PC's Aetox on Android or iPhone; keys never leave the PC | [Phone setup](https://mikedev115.github.io/Aetox-landing/download/#mobile-preview) |
+| **Developer** | Agent mode works through your project; Editor mode lets you write while it helps. Language servers, Git, a real terminal | [Code](https://aetox-landing.pages.dev/features/#code) |
+| **Assistant** | Meetings, receipts, research and data become files that open: summaries, Excel, Word, PowerPoint | [Assistant](https://aetox-landing.pages.dev/features/#assistant) |
+| **Teams** | Hand a whole job to a ready-made team; see who did what, what each handed over and what it cost | [Teams](https://aetox-landing.pages.dev/features/#teams) |
+| **Studio** | A long video becomes short clips with subtitles you keep editing | [Studio](https://aetox-landing.pages.dev/features/#studio) |
+| **Phone** | Your PC's Aetox on Android or iPhone; keys never leave the PC | [Phone setup](https://aetox-landing.pages.dev/download/#mobile-preview) |
 | **CLI** | The Code desk in your terminal, sharing the app's keys, chats and memory | [Install](#install) |
 
 The interface ships in **English, Thai and Chinese**.
@@ -389,7 +389,7 @@ update does not take: [the update guide](docs/UPDATING.md).
 - **What enforces it** — these rules are checks inside Aetox's own code, not an operating-system sandbox. For a
   machine with data you cannot lose, give Aetox an API key of its own and run it in a VM or Windows Sandbox.
 
-[Safety in detail](https://mikedev115.github.io/Aetox-landing/safety/) · Found a security problem? [SECURITY.md](SECURITY.md) says how to report it privately.
+[Safety in detail](https://aetox-landing.pages.dev/safety/) · Found a security problem? [SECURITY.md](SECURITY.md) says how to report it privately.
 
 ## Where it came from
 
