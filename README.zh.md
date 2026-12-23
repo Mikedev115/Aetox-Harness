@@ -202,7 +202,7 @@ Aetox 采用 **progressive disclosure** —— [Agent Skills 标准](https://age
 - 专用 Tool 以索引保存，真正的内容只在调用时才加载
 - 单个 Tool 的 token 消耗最多降低 10 倍
 - 可以自由添加 Tool，而不让 Context 膨胀
-- Skill 和专用指令：随装带 61 个 Skill 与 37 个 `/command`，系统列出名字，Agent 遇到那类工作时自己打开 —— 每个只占一行，正文等打开时才算
+- Skill 和专用指令：随装带 62 个 Skill 与 37 个 `/command`，系统列出名字，Agent 遇到那类工作时自己打开 —— 每个只占一行，正文等打开时才算
 - 架子上等着 152 个 MCP 服务器，其中一半在安装前就标明要花多少 token；加一个服务器只是多几个名字，不是多一整套 schema
 - 记忆按类别和细节分开，Agent 直接取到需要的部分，不必一次全部加载
 
@@ -306,7 +306,7 @@ prompt 按每一项活重新组装，不是一开始就整块发出，也不会�
 | **团队** | 把整件事交给现成的团队，看见谁做了什么、交回了什么、花了多少 | [团队](https://aetox-landing.pages.dev/features/#teams) |
 | **剪辑室** | 长视频变短片，带字幕，之后还能继续剪 | [剪辑室](https://aetox-landing.pages.dev/features/#studio) |
 | **手机** | 在 Android 或 iPhone 上用自己的 PC 上的 Aetox；密钥不离开 PC | [手机设置](https://aetox-landing.pages.dev/download/#mobile-preview) |
-| **CLI** | 终端里的「代码」工作台，与应用共用密钥、对话和记忆 | [安装](#安装) |
+| **CLI** | 终端里的「代码」工作台，与应用共用密钥、对话和记忆。`aetox chat "…"` 做完一件事就退出；`--test` 可以试用刚改过的技能或代理，不碰你的数据 | [CLI](https://aetox-landing.pages.dev/zh/docs/cli/) |
 
 界面支持**英文、泰文和中文**。
 
