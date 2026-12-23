@@ -382,8 +382,9 @@ update does not take: [the update guide](docs/UPDATING.md).
 - **Your data stays on your machine** — chats, files, browser data and everything it has learned live on your disk;
   no server of ours in between and no analytics. A cloud provider sees what its API normally sees.
 - **Keys** are locked to your Windows account and stripped from logs and tool results.
-- **You choose how much it may do** — Ask · Unsafe only · Full access. Publishing anything outside and stopping
-  programs by name are asked about at every level.
+- **You choose how much it may do** — Ask · Unsafe only · Full access. The first two stop before anything is
+  published outside or a program is closed by name. Full access does not: it still asks only before opening a `.env`
+  file and before the first login to another machine.
 - **Secret files are refused** — `.ssh`, `.aws`, Windows credential stores, browser profiles and Aetox's own key
   files cannot be opened by any tool.
 - **What enforces it** — these rules are checks inside Aetox's own code, not an operating-system sandbox. For a
