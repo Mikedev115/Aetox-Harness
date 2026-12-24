@@ -102,6 +102,17 @@ unmodified licence files ship with the source:
 | `third_party/conpty/` | github.com/UserExistsError/conpty | [LICENSE](third_party/conpty/LICENSE) (MIT, © 2020 UserExistsError) | — |
 | `third_party/go-webview2/` | github.com/wailsapp/go-webview2 | [LICENSE](third_party/go-webview2/LICENSE) (MIT, © 2020 John Chadwick) | [AETOX-PATCH.md](third_party/go-webview2/AETOX-PATCH.md) |
 
+The phone app also ships these files unchanged, copied from the npm package `pdfjs-dist` 6.5.438 into `/pdf/` by `mobile/vite.config.ts`:
+
+| Files | Project | License |
+|:--|:--|:--|
+| `pdf.js`, `pdf.worker.js` | [mozilla/pdf.js](https://github.com/mozilla/pdf.js) | Apache-2.0, © Mozilla Foundation |
+| `codecs/openjpeg_nowasm_fallback.js` | OpenJPEG, built by pdf.js.openjpeg | BSD-2-Clause |
+| `codecs/jbig2_nowasm_fallback.js` | PDFium JBig2, built by pdf.js.jbig2 | BSD-3-Clause / Apache-2.0 |
+| `cmaps/*.bcmap` | Adobe CMap Resources | BSD-3-Clause |
+| `fonts/Foxit*.pfb` | Foxit fonts from PDFium | BSD-3-Clause |
+| `fonts/LiberationSans*.ttf` | Liberation Fonts | SIL OFL 1.1 |
+
 The MIT licence permits these modifications and requires the copyright notice
 and permission notice to be kept, which they are. The patches are documented
 rather than silent so that the difference from upstream can be read.
@@ -219,6 +230,8 @@ originals are unmodified in their own repositories.
 | `aetox-break-trace` (agent `sheet`) | break-trace | Anthropic, PBC | Apache-2.0 |
 | `aetox-contract-standards` (agent `doc`) | Standard Agreements | Common Paper | CC BY 4.0 |
 | `aetox-video-teardown` | skills/rea-video | JuneYaooo | Apache-2.0 |
+| `aetox-video-short` | [video-agent-skills](https://github.com/Melvynx/video-agent-skills): studio-script, clips | Melvyn Malherbe | MIT |
+| `aetox-video-long` | [claude-video-editing-skills](https://github.com/Viprasol-Tech/claude-video-editing-skills): longform-retention, video-essay, tutorial-screen, faceless-explainer, product-review, podcast-episode | Viprasol | MIT |
 | `aetox-ux-check` (and the tester's How a person meets it) | ux-audit; heuristic-evaluator; ux-heuristics | Jeremy Dawes (Jezweb); MC Dean; Wondel.ai sp. z o.o. | MIT |
 
 `aetox-contract-standards` is different in kind from the rest of this table: it
