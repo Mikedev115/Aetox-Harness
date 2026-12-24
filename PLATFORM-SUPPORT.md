@@ -1,4 +1,4 @@
-# Platform Support — สถานะพอร์ต Linux/macOS · อัปเดต 2026-07-27
+# Platform Support — สถานะพอร์ต Linux/macOS · อัปเดต 2026-12-24 (v1.11.104)
 
 > **จุดยืน (owner, 2026-07-27):** กลับข้าง — จาก "บันทึกไว้เฉยๆ" เป็น **"ทำจริง เดสก์ท็อปก่อน"** เป้าหมาย v0.7.0
 > Decision section: [ARCHITECTURE.md §48](docs/internal/ARCHITECTURE.md) · จุดยืนเดิม "Windows first, ไม่ไล่ตาม" อยู่ที่ §29 ถูก §48 แทนแล้ว
@@ -7,12 +7,14 @@
 
 ## สรุป
 
-- **เฟส 0–2 เสร็จ** — `desktop/` **คอมไพล์ได้ครบทั้งสาม OS** และรันสวีททั้งชุดบนทั้งสาม
-  ที่เหลือคือแท็บ browser
+- **Linux เสร็จถึงเฟส 4** — แท็บ browser ตั้งแต่ v1.11.32 (21 พ.ย. 2026) และมีแอปให้ดาวน์โหลด
+  (`.deb` + tar.gz) ตั้งแต่ v1.11.41 (27 พ.ย. 2026) · **macOS เสร็จแค่เฟส 0–2**: คอมไพล์ได้
+  แต่ยังไม่มีแท็บ browser (เฟส 3b) และยังไม่มีแอปให้ดาวน์โหลด
   > แก้ถ้อยคำ 15 ส.ค. 2026: บรรทัดนี้เคยเขียนว่า "เทสต์ผ่านครบทั้งสาม OS" ซึ่งขัดกับ
   > ย่อหน้าถัดๆ ไปในหน้าเดียวกันที่ระบุเทสต์แดงค้างอยู่ **คอมไพล์ได้** กับ **ผ่าน** ไม่ใช่
   > เรื่องเดียวกัน และหน้านี้ยืนยันอย่างแรกได้ ไม่ใช่อย่างหลัง
-- ยกเว้นแท็บ browser ทุกอย่างพร้อมใช้บน Linux: chat, sessions, MCP, skills, files, tools, review, **เทอร์มินัล**
+- ใช้ได้บน Linux: chat, sessions, MCP, skills, files, tools, review, เทอร์มินัล และ**แท็บ browser** ·
+  ของที่ยังเป็น Windows อย่างเดียว (computer use, อ่านออกเสียง, อัดประชุม ฯลฯ) อยู่ท้าย §เฟส 4
 - **macOS รันจริงแล้วใน CI (อัปเดต 7 ส.ค. 2026)** — job `unix (macos-latest)` รันสวีททั้งชุด
   ไม่ใช่แค่ type-check อีกต่อไป และ**มันเจอของจริงสองอย่างที่ Windows กับ Linux ไม่เจอ**:
   `TestCloseKillsBackgroundedGrandchild` (หมดเวลาที่ 5 วิ — วิธีฆ่าลูกหลานของโพรเซสบน
@@ -25,21 +27,27 @@
   > ทุกวันนี้อีกแล้ว ผลที่ตามมาคือ **ไม่มีที่ไหนรัน `-race` อีกเลย** (verify.sh ข้าม stage
   > `race` เพราะเครื่องเจ้าของไม่มี C compiler) และ **ไม่มีที่ไหนคอมไพล์หรือเทสต์ไฟล์ `!windows`**
   > เหลือเพียง cross-build ของ engine บน Windows ใน ci.yml ซึ่งคอมไพล์อย่างเดียว ไม่รันเทสต์
+  >
+  > **แก้ 24 ธ.ค. 2026:** ci.yml มี job `linux` แล้วตั้งแต่ 20 พ.ย. (vet, เทสต์, `-race`, บิลด์) และ job `darwin`
+  > ตั้งแต่ 14 ธ.ค. (vet กับบิลด์ ไม่รันเทสต์) **แต่ทั้งสอง job ยังไม่เคยรันจบ** เพราะตัวแปร `CI_ON_PUSH` เป็น `off`
+  > ตั้งแต่ 10 ต.ค. ทุก push จึงขึ้น skipped · ด่านที่รันจริงคือ [gate.yml](.github/workflows/gate.yml) ซึ่งเป็น Windows
+  > อย่างเดียว · หลักฐานฝั่ง Linux จึงมาจาก `scripts/linux/test-in-docker.sh` ที่รันมือ ส่วน macOS ยังไม่มีผลใหม่
+  > หลังเดือน ส.ค. · เทสต์แดงสองตัวข้างบน เหลือ `TestCloseKillsBackgroundedGrandchild`
+  > (`internal/engine/terminal_unix_test.go`) อีกตัวไม่มีในโค้ดแล้ว
 
 ## ตารางสถานะ
 
 | ส่วน | Windows | Linux | macOS |
 |:---|:---|:---|:---|
-| `internal/` (engine, tools, providers) | ✅ ใช้จริง | ✅ **เทสต์ + race ผ่านบนเคอร์เนลจริง** | ⚠️ type-check ผ่าน ยังไม่เคยรัน |
-| `cmd/aetox` (CLI) + `internal/tui` (จอเต็ม) | ✅ ใช้จริง · จอเต็มทดสอบผ่าน ConPTY และตัวจำลองเทอร์มินัล | ✅ **เทสต์ + race ผ่าน** (จอเต็มยังไม่เคยรันบนเครื่องจริง) | ⚠️ type-check ผ่าน ยังไม่เคยรัน |
-| `desktop/` ทั้งแพ็กเกจ | ✅ ใช้จริง | ✅ **`go test ./...` + `-race` ผ่าน** | ⚠️ type-check ผ่าน ยังไม่เคยรัน |
+| `internal/` (engine, tools, providers) | ✅ ใช้จริง | ✅ **เทสต์ + race ผ่านบนเคอร์เนลจริง** | ⚠️ type-check ผ่าน · รันใน CI เดือน ส.ค. 2026 ยังไม่เขียว |
+| `cmd/aetox` (CLI) + `internal/tui` (จอเต็ม) | ✅ ใช้จริง · จอเต็มทดสอบผ่าน ConPTY และตัวจำลองเทอร์มินัล | ✅ **เทสต์ + race ผ่าน** (จอเต็มยังไม่เคยรันบนเครื่องจริง) | ⚠️ type-check ผ่าน · รันใน CI เดือน ส.ค. 2026 ยังไม่เขียว |
+| `desktop/` ทั้งแพ็กเกจ | ✅ ใช้จริง | ✅ **`go test ./...` + `-race` ผ่าน** | ⚠️ รันใน CI เดือน ส.ค. 2026 ยังไม่เขียว · ยังไม่เคยเปิดหน้าต่างบน Mac จริง |
 | `desktop/` แท็บ browser | ✅ ใช้จริง | ✅ **ใช้จริงบน WebKitGTK (เฟส 3a, 21 พ.ย. 2026)** — ข้อจำกัดอยู่ใน §เฟส 3a | ⏳ stub (เฟส 3b) |
-| binary ภายนอก (tesseract, ffmpeg) | ✅ | ✅ มีข้อความติดตั้งแยก OS อยู่แล้ว | ✅ auto-install ผ่าน brew อยู่แล้ว |
+| binary ภายนอก (tesseract, ffmpeg) | ✅ | ✅ มีข้อความติดตั้งแยก OS อยู่แล้ว | ✅ tesseract auto-install ผ่าน brew · ffmpeg มีแค่ข้อความบอกวิธีติดตั้ง |
 
 > **ระวังการอ่านตาราง (แก้ 7 ส.ค. 2026):** ✅ ของ Linux = *รันจริงบนเคอร์เนล Linux แล้วผ่าน* ·
 > macOS **รันจริงแล้วบน `macos-latest` ใน CI แต่ยังไม่ผ่านครบ** — เทสต์แดงค้างสองตัว (ดูสรุปข้างบน)
-> **และตั้งแต่ 18 ก.ย. 2026 CI ไม่มี job นี้แล้ว** — ช่องที่บอก "รันแล้ว" ในตารางนี้จึงเป็นสถานะ ณ เดือน ส.ค. 2026
-> ช่อง ⚠️ ในตารางล่างจึงหมายถึง "รันแล้ว ยังไม่เขียว" ไม่ใช่ "ยังไม่เคยรัน" อีกต่อไป ·
+> **และตั้งแต่ 18 ก.ย. 2026 CI ไม่มี job ที่รันเทสต์บน macOS แล้ว** — ช่อง ⚠️ ของ macOS จึงเป็นสถานะ ณ เดือน ส.ค. 2026 ·
 > เครื่องเจ้าของยังไม่มี Mac และรัน macOS ใน VM บนเครื่องที่ไม่ใช่ Apple ผิดสัญญาอนุญาต
 > จึงแก้ได้เฉพาะผ่าน CI หรือผ่านคนที่มีเครื่องจริง
 
@@ -47,12 +55,12 @@
 
 | # | งาน | สถานะ |
 |:--|:---|:---|
-| **0** | CI matrix — job `unix` (ubuntu + macos), Linux เพิ่ม `-race` | ✅ **เสร็จ** |
-| **1** | `terminal.go` → `ptySession` + `terminal_windows.go` / `terminal_unix.go` (`creack/pty` v1.1.24) | ✅ **เสร็จ** |
+| **0** | CI matrix — job `unix` (ubuntu + macos), Linux เพิ่ม `-race` | ✅ **เสร็จ** · job นี้ถูกถอด 18 ก.ย. 2026 แทนด้วย job `linux` (20 พ.ย.) และ `darwin` (14 ธ.ค.) ซึ่งยังไม่เคยรันจบ ดู §สรุป |
+| **1** | `terminal.go` (ตอนนี้อยู่ใน `internal/engine/`) → `ptySession` + `terminal_windows.go` / `terminal_unix.go` (`creack/pty` v1.1.24) | ✅ **เสร็จ** |
 | **2** | `browser.go` → `hostBackend`/`tabView` + `browser_windows.go` + `browser_other.go` (stub) | ✅ **เสร็จ** |
 | 3a | `browser_linux.go` — WebKitGTK widget ใน `GtkOverlay`/`GtkFixed` | ✅ **เสร็จ 21 พ.ย. 2026** (ดู §เฟส 3a ด้านล่าง) |
 | 3b | `browser_darwin.go` — `WKWebView` เป็น subview ของ Wails `NSView` | ยังไม่เริ่ม |
-| 4 | packaging (`.deb`/`.rpm`/tar.gz + `.app`/`.dmg`) + `bench.sh` | 🟡 **Linux `.deb` + tar.gz เสร็จ 26 พ.ย. 2026** (ดู §เฟส 4) · `.rpm`, macOS, `bench.sh` ยังไม่เริ่ม |
+| 4 | packaging (`.deb`/`.rpm`/tar.gz + `.app`/`.dmg`) + `bench.sh` | 🟡 **Linux `.deb` + tar.gz เสร็จ 26 พ.ย. 2026** (ดู §เฟส 4) · macOS มีแค่โครงตั้งแต่ v1.11.78 (`scripts/mac/build.sh`, plist ใน `desktop/build/darwin/`) ยังไม่มีผลรันบน Mac และไม่อยู่ใน release · `.rpm`, `bench.sh` ยังไม่เริ่ม |
 
 ### เฟส 4 (Linux) — แพ็ก, อัปเดตตัวเอง, ความลับ, process ลูก · 26 พ.ย. 2026
 
@@ -80,8 +88,8 @@
 
 **bug ของ Linux ที่เจอระหว่างทาง:** (1) ทุกที่ที่ตัด `file:///` ทิ้งทั้งก้อนทำให้ path Linux กลายเป็น relative
 (`/tmp/x` → `tmp/x`) — deck note, agent pages, การ์ดไฟล์ที่ส่งมอบ ตอนนี้ผ่าน `engine.FileURLPath` ตัวเดียว ·
-(2) `SetViewZoom` มีแค่ใน `_windows.go` บิลด์ Linux จึงพังที่ `npm run build` ตั้งแต่ 23 พ.ย. — เพิ่ม stub ที่ตอบ 1
-(ยังไม่ zoom จริงบน Linux)
+(2) `SetViewZoom` มีแค่ใน `_windows.go` บิลด์ Linux จึงพังที่ `npm run build` ตั้งแต่ 23 พ.ย. — ตอนนั้นเพิ่ม stub ที่ตอบ 1
+ตอนนี้ zoom จริงแล้วใน `desktop/webview_zoom_linux.go` (ดูตารางรอบพิสูจน์ข้างล่าง) เหลือ stub เฉพาะ macOS
 
 ### รอบพิสูจน์ 26 พ.ย. 2026 — ติดตั้งจริง เปิดจริง และเทสต์ทั้ง repo บน Linux
 
@@ -157,31 +165,35 @@ permission ได้คำตอบเท่า Windows ด้วยกลไก
 พร้อมชื่อ; `go vet -tags webkit2_41 ./desktop/` ผ่าน และ `scripts/linux/build.sh` บิลด์แอปได้
 (80.7 MB, 3m46s)
 
+แก้หลังจากนั้นใน v1.11.88 (18 ธ.ค. 2026): เปิดแท็บแล้วหน้าต่างทั้งแอปค้างบน WebKitGTK 2.52 + NVIDIA/X11
+(รายงานจากเครื่อง Zorin OS 18.2) — แท็บใช้ hardware-acceleration-policy NEVER เหมือน webview ของแอป และมี
+`WebKitWebContext` ของตัวเอง · รอบเดียวกันแก้ `postMessage` จากหน้าเว็บที่ไม่เคยถึง Go บน Linux
+
 ## แผนที่ไฟล์ — ไฟล์ไหนของ OS ไหน
 
-กฎ: **แยกไฟล์ก็ต่อเมื่อ type หรือ import ต่างกัน** ถ้าต่างแค่ชื่อคำสั่งที่จะรัน ใช้ `switch runtime.GOOS` ในไฟล์เดิม (เช่น `presets.go`/`subagents.go` ที่เลือก `explorer`/`open`/`xdg-open`) และ**ไม่แยกโฟลเดอร์** เพราะ Go นับ 1 โฟลเดอร์ = 1 package ส่วน `App` ต้องอยู่ใน `package main` เดียว ไม่งั้น Wails generate `App.d.ts` ออกมาคนละชุด แล้ว `BrowserPane.svelte` พังตอน `vite build` (§48 Decision 2)
+กฎ: **แยกไฟล์ก็ต่อเมื่อ type หรือ import ต่างกัน** ถ้าต่างแค่ชื่อคำสั่งที่จะรัน ใช้ `switch runtime.GOOS` ในไฟล์เดิม (เช่น `desktop/screen_doors.go` ที่เลือก `explorer`/`open`/`xdg-open`) และ**ไม่แยกโฟลเดอร์** เพราะ Go นับ 1 โฟลเดอร์ = 1 package ส่วน `App` ต้องอยู่ใน `package main` เดียว ไม่งั้น Wails generate `App.d.ts` ออกมาคนละชุด แล้ว `BrowserPane.svelte` พังตอน `vite build` (§48 Decision 2)
 
 | ไฟล์ | build tag | Win | Linux | mac | มีอะไร |
 |:---|:---|:-:|:-:|:-:|:---|
-| `terminal.go` | — | ✅ | ✅ | ✅ | `ptySession`, `App.Terminal*`, ลูปอ่าน |
-| `terminal_windows.go` | ชื่อไฟล์ | ✅ | | | ConPTY + รายชื่อเชลล์ของ Windows |
-| `terminal_unix.go` | `//go:build unix` | | ✅ | ✅ | `creack/pty` + `$SHELL` + กวาด session |
+| `internal/engine/terminal.go` | — | ✅ | ✅ | ✅ | `ptySession`, `Terminal*` ของเอนจิน, ลูปอ่าน (ไฟล์อื่นในตารางอยู่ใน `desktop/`) |
+| `internal/engine/terminal_windows.go` | ชื่อไฟล์ | ✅ | | | ConPTY + รายชื่อเชลล์ของ Windows |
+| `internal/engine/terminal_unix.go` | `//go:build unix` | | ✅ | ✅ | `creack/pty` + `$SHELL` + กวาด session |
 | `browser.go` | — | ✅ | ✅ | ✅ | `tabView`/`hostBackend`/`tabCallbacks`, JS builders, `sameOrigin`, `onMessage`, `navCompleted`, `App.Browser*` |
 | `browser_windows.go` | ชื่อไฟล์ | ✅ | | | Win32 + WebView2 (`win32Host`/`win32Tab`) |
-| `browser_other.go` | `//go:build !windows` | | ⏳ | ⏳ | stub ชั่วคราว — ลบทิ้งเมื่อ 3a และ 3b เสร็จทั้งคู่ |
-| `browser_linux.go` | ชื่อไฟล์ | | ✅ | | WebKitGTK (เฟส 3a) |
-| `browser_darwin.go` | ชื่อไฟล์ | | | ✅ | WKWebView (เฟส 3b) |
+| `browser_other.go` | `//go:build !windows && !linux` | | | ⏳ | stub ชั่วคราว เหลือใช้แค่ macOS — ลบทิ้งเมื่อ 3b เสร็จ |
+| `browser_linux.go`, `browser_gtk_linux.c`/`.h` | ชื่อไฟล์ | | ✅ | | WebKitGTK (เฟส 3a) |
+| `browser_darwin.go` | ชื่อไฟล์ | | | ยังไม่มีไฟล์ | WKWebView (เฟส 3b) |
 | `computer_tool.go`, `computer_guard.go`, `computer_refs.go`, `computer_errors.go` | — | ✅ | ✅ | ✅ | pack, ด่าน, ตาราง ref, คำศัพท์ของความล้มเหลว — ไม่มี Win32 เลย |
 | `computer_reach_windows.go`, `computer_act_windows.go`, `uia_windows.go`, `computer_overlay_windows.go` | ชื่อไฟล์ | ✅ | | | UI Automation ผ่าน COM ที่เขียน binding เอง + SendInput + PrintWindow + หน้าต่างแสงครอบจอ |
-| `computer_reach_other.go`, `computer_act_other.go`, `computer_overlay_other.go` | `//go:build !windows` | | ⏳ | ⏳ | ปฏิเสธอย่างชัดเจน ไม่ใช่ no-op เงียบ — no-op ที่คืนลิสต์ว่างคือการบอกโมเดลว่าเครื่องนี้ไม่มีหน้าต่าง ซึ่งเป็นคำโกหกที่มันจะเอาไปทำต่อ |
+| `computer_reach_other.go`, `computer_act_other.go`, `computer_overlay_other.go`, `computer_outbox_other.go`, `computer_icon_other.go` | `//go:build !windows` | | ⏳ | ⏳ | ปฏิเสธอย่างชัดเจน ไม่ใช่ no-op เงียบ — no-op ที่คืนลิสต์ว่างคือการบอกโมเดลว่าเครื่องนี้ไม่มีหน้าต่าง ซึ่งเป็นคำโกหกที่มันจะเอาไปทำต่อ |
 
 `_unix.go` ต้องเขียน `//go:build unix` เอง เพราะ Go ไม่ถือว่า `_unix` เป็นคำลงท้ายพิเศษเหมือน `_windows`/`_linux`/`_darwin` — ใช้ `unix` แทน `!windows` (แบบที่ `internal/proc` ใช้) เพราะตรงกับชื่อไฟล์และไม่ลากไป js/wasm กับ plan9 ที่ `creack/pty` ไม่รองรับ
 
 **การพอร์ต `computer` ไม่ใช่การพอร์ตไฟล์** UI Automation เป็น API ของ Windows และของที่เทียบเท่าบน macOS กับ Linux เป็นคนละตัวที่มี permission model ของตัวเอง (macOS ต้องได้ Accessibility กับ Screen Recording ในการตั้งค่าระบบก่อนถึงจะทำอะไรได้เลย) ครึ่งที่ไม่มี Win32 — pack, ด่าน, ตาราง ref, การจำแนกความล้มเหลว — คอมไพล์และทดสอบได้ทุกแพลตฟอร์มอยู่แล้ว งานที่เหลือจึงเป็นการเขียน `reach*` กับ `overlay` ของ OS นั้น ไม่ใช่การรื้อ ดู [docs/internal/architecture/computer-use-2026-09-07.md](docs/internal/architecture/computer-use-2026-09-07.md) §5
 
-## ทำเฟส 3a/3b ยังไง — ต้อง implement แค่ 2 interface
+## ทำเฟส 3b ยังไง — ต้อง implement แค่ 2 interface
 
-อยู่ใน `desktop/browser.go` ทั้งคู่ ที่เหลือทั้งไฟล์ใช้ร่วมกันหมด **ไม่ต้องแตะ**
+อยู่ใน `desktop/browser.go` ทั้งคู่ ที่เหลือทั้งไฟล์ใช้ร่วมกันหมด **ไม่ต้องแตะ** · เฟส 3a ทำด้วยทางเดียวกันนี้แล้ว ดู `browser_linux.go` เป็นตัวอย่าง
 
 ```go
 type hostBackend interface {
@@ -195,9 +207,14 @@ type tabView interface {
     eval(js string)
     setBounds(x, y, w, h int)
     setVisible(visible bool)       // true = แสดง + ยกขึ้นบนสุด
+    detach(title string, w, h int) // แยกแท็บเป็นหน้าต่างของตัวเอง
+    setShape(radius, notchW, notchH, notchY, edge int) // กรอบมือถือ ทำไม่ได้ให้อยู่เฉย
     setZoom(factor float64)
     openDevTools()
     destroy()
+    capture() <-chan shotResult    // PNG ของหน้าที่เห็น
+    callEngine(method, paramsJSON string) <-chan engineReply
+    sendBehind()                   // ใช้ตอน export เด็ค
 }
 ```
 
@@ -213,21 +230,20 @@ Linux ต้องใช้ `-tags webkit2_41` — Ubuntu 24.04 ไม่มี 
 
 ## วิธีตรวจซ้ำเอง
 
-เครื่อง dev เป็น Windows และไม่มี C compiler → **พิสูจน์อะไรของ Linux/mac บนเครื่องตรงๆ ไม่ได้** ที่ใช้อยู่จริงคือ Docker (ต้องเปิด Docker Desktop ก่อน):
+เครื่อง dev เป็น Windows และไม่มี C compiler → **พิสูจน์อะไรของ Linux/mac บนเครื่องตรงๆ ไม่ได้** ที่ใช้อยู่จริงคือ Docker ใน WSL (ต้องเปิด Docker ก่อน) รันจากรากรีโปในเชลล์ของ WSL:
 
 ```bash
-# ทั้งชุดบนเคอร์เนล Linux จริง — copy ก่อนเพื่อไม่ให้เขียนทับรีโป
-docker run --rm -v "E:/Aetox/Aetox:/repo:ro" -v aetox-gomod:/go/pkg/mod golang:1.25 \
-  sh -c 'cp -r /repo /tmp/a && cd /tmp/a && go test -count=1 ./...'
+# ทั้งชุดบนเคอร์เนล Linux จริง — ไม่ใส่ argument = proc, update, atrest, desktop
+bash scripts/linux/test-in-docker.sh -timeout 30m ./...
 
 # race detector — เช็คที่ verify.sh skip มาตลอดเพราะเครื่อง dev ไม่มี C compiler
-  ... && go test -count=1 -race -timeout 15m ./...'
+bash scripts/linux/test-in-docker.sh -race -timeout 30m ./...
 
-# macOS ตรวจได้แค่ type-check เท่านั้น
-  ... && GOOS=darwin GOARCH=arm64 go vet ./...'
+# macOS จาก Windows ตรวจได้แค่ type-check และไม่ครอบชั้น AppKit ของ Wails (เป็น cgo)
+GOOS=darwin GOARCH=arm64 go vet ./cmd/...
 ```
 
-จาก Git Bash ต้องใส่ `MSYS_NO_PATHCONV=1` นำหน้า ไม่งั้น path ฝั่งคอนเทนเนอร์โดนแปลงเป็น path Windows
+ชั้น AppKit คอมไพล์ได้เฉพาะบน Mac หรือ job `darwin` ใน ci.yml (สั่งมือด้วย workflow_dispatch)
 
 ## ผลวัดจริง (2026-07-27)
 
@@ -254,17 +270,19 @@ docker run --rm -v "E:/Aetox/Aetox:/repo:ro" -v aetox-gomod:/go/pkg/mod golang:1
 2. **z-order / compositing บน WM จริง** — Docker/WSLg/xvfb บอกได้แค่ "รันได้ วาดออก" บอกไม่ได้ว่าบน GNOME/KDE/tiling WM หน้าต่างลูกอยู่ถูกชั้น ซึ่งเป็นหัวใจทั้งหมดของงาน **ต้องมี Linux desktop จริงหรือ VM**
 3. **`proc.KillTreeOnExit` เป็น no-op นอก Windows** — ไม่มี Job Object · บน Linux ลูกตรงทุกตัวได้ `Pdeathsig` แทนแล้ว (26 พ.ย. 2026, §เฟส 4) ที่เหลือคือหลานตอนแอปถูก force-kill
 4. **`WebviewUserDataPath` มีเฉพาะ `options.Windows`** — กฎ §14 บังคับกับ webview ของตัวแอปไม่ได้นอก Windows แต่**แท็บ browser ยังบังคับได้ทุก OS** เพราะเป็นโค้ดที่เราคุมเอง (`WebKitWebsiteDataManager`/`WKWebsiteDataStore` รับ path ตรงๆ)
-5. **Wails v2.13 ไม่เปิด native window handle** — ไม่มี `NativeWindowHandle`/`GetNativeHandle` ในโมดูลเลย กฎข้อ 1 ของ blueprint จึงทำตามไม่ได้ถ้าไม่ patch Wails เป็น fork ตัวที่ 3 ใน `third_party/` (§48 ท้ายสุด)
+5. **Wails ไม่เปิด native window handle** (ตรวจซ้ำกับ v2.17.1 ที่ใช้อยู่ 24 ธ.ค. 2026) — ไม่มี `NativeWindowHandle`/`GetNativeHandle` ในโมดูลเลย กฎข้อ 1 ของ blueprint จึงทำตามไม่ได้ถ้าไม่ patch Wails เป็น fork ใน `third_party/` (§48 ท้ายสุด) · เฟส 3a เลี่ยงได้โดยหา widget ชื่อ `webview-box` ของ Wails จากรายการหน้าต่างของ GTK (`browser_gtk_linux.c`) ส่วน macOS ยังไม่มีคำตอบ
 
 ## การจัดจำหน่าย — ตัวเลขที่ต้องปกป้อง
 
-[BENCHMARK.md](docs/reports/BENCHMARK.md) §4 วัด Aetox v1.11.54 เมื่อ 6 ธ.ค. 2026 ได้ **123.4 MiB** (สองไฟล์ตั้งแต่ 1.6.0) ตัวคูณพื้นที่ของเครื่องมือในตารางเป็น 1–23 เท่าเมื่อปัดเป็นจำนวนเต็ม คู่แข่งเป็นข้อมูลเดิม 27 ก.ค. 2026 ด้วยเหตุผลว่า *ใช้ webview ที่ OS มีอยู่แล้ว ไม่ได้แบก Chromium มาเอง* — เหตุผลนั้นยังจริงบน macOS เสมอ แต่**บน Linux ขึ้นกับวิธีแพ็ก**:
+[BENCHMARK.md](docs/reports/BENCHMARK.md) §4 วัด Aetox v1.11.103 เมื่อ 23 ธ.ค. 2026 ได้ **136.1 MiB** (สองไฟล์ตั้งแต่ 1.6.0) ตัวคูณพื้นที่ของเครื่องมือในตารางเป็น 1–21 เท่าเมื่อปัดเป็นจำนวนเต็ม (v1.11.104 ที่ออก 24 ธ.ค. เป็น 140.7 MiB ดูหมายเหตุใต้ตารางนั้น) คู่แข่งเป็นข้อมูลเดิม 27 ก.ค. 2026 ด้วยเหตุผลว่า *ใช้ webview ที่ OS มีอยู่แล้ว ไม่ได้แบก Chromium มาเอง* — เหตุผลนั้นยังจริงบน macOS เสมอ แต่**บน Linux ขึ้นกับวิธีแพ็ก**:
 
 | แบบ | ขนาด | สรุป |
 |:---|:---|:---|
 | `.deb`/`.rpm`/tar.gz ประกาศ `Depends: libwebkit2gtk-4.1-0` | ~50 MB | ✅ **เลือกอันนี้** |
 | AppImage บรรจุ WebKitGTK มาด้วย | ~150 MB+ | ❌ ลบจุดขายหลักทิ้ง |
 | Flatpak | ~40 MB | ❌ sandbox ตีกับตัวตนของสินค้า (รัน shell/git/MCP ทั้งเครื่อง) |
+
+ขนาดในตารางเป็นค่าประมาณตอนเลือกวิธีแพ็ก · ไฟล์โหลดจริงของ v1.11.104: `.deb` 40.9 MiB · tar.gz 53.2 MiB
 
 macOS มีค่าใช้จ่ายที่ไม่ใช่โค้ด: แอปไม่เซ็นชื่อโดน Gatekeeper บล็อก ถ้าจะให้เนียนต้องมี Apple Developer Program **$99/ปี** — ตัดสินใจได้ตั้งแต่ตอนนี้
 

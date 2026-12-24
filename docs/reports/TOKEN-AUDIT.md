@@ -4,6 +4,8 @@
 > **Status:** **Implemented** 2026-08-20. [cmd/tokenaudit](../../cmd/tokenaudit/main.go) runs today and every number below came out of it.
 > **Scope:** reading `tool_runs` and `token_usage` in `aetox.db`. No schema change, no new recording, no new dependency.
 > **Does not revisit:** what a turn costs. That is the usage page (`internal/engine/usage.go`) and stays there.
+>
+> **Note, 2026-12-24 (v1.11.104):** the tool still ships in the source tree with the seven sections below. The figures are records of the dates beside them, not today's state: they were not re-measured for this note, and the `research` and `explore` helpers they name no longer come with the app (the built-in helpers are `general` and `tester`).
 
 ## What this practice is called
 
@@ -29,7 +31,7 @@ So the split is not organisational, it is structural. Spend lives in one table a
 ## The seven sections and how to read them
 
 > Four when written; **PLAN REWRITES** joined 2026-09-08 (below); **CACHE BREAKS** joined 2026-08-28 as ระดับ 1 of the Aider
-> adoption plan ([docs/aider-study/EXECUTION.md](../internal/aider-study/EXECUTION.md)),
+> adoption plan (`docs/internal/studies/aider-study/EXECUTION.md`, an internal document),
 > and **TRIAL** on 2026-08-30 — the seven-day follow-up on that plan's mechanics
 > (repo_map, symbol/references, rename, the read >=50KB pass line), baselines
 > inlined so one command answers the trial.

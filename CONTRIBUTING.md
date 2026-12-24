@@ -20,13 +20,13 @@ and it is ported into the source of record with your name in the release notes.
 Include these six things. Reports with them get dealt with in one pass; reports without them cost a round
 of questions first.
 
-1. **The version** — Settings › About, or `aetox --version` in a terminal.
+1. **The version** — Settings › About Aetox Harness, or `aetox --version` in a terminal if you use the Aetox CLI.
 2. **The door you were in** — Assistant or Code.
 3. **The model and provider** you had selected.
-4. **The permission level** — Ask, Unsafe only, or Full access.
+4. **The permission level** — Ask, Unsafe Only, or Full Access.
 5. **What you asked for, in the words you used**, and what happened instead.
-6. **The log** — Settings › About has a button that fills in the version and the last log for you; paste
-   what it gives you.
+6. **The log** — Settings › About Aetox Harness › **Report it** opens a GitHub issue with the version, the system
+   and the last log already filled in. You see every line before you send it.
 
 Do not paste API keys. Aetox strips them from logs, but read before you send.
 

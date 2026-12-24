@@ -99,7 +99,7 @@ brilliance. The model is yours; whichever one you have.
 
 1. **Install** from the Microsoft Store or with the installer above. Pick one channel and stay with it: the Store
    build and the installer build keep separate settings, chats and keys.
-2. **Connect a model.** Open **Settings › Models** and sign in with ChatGPT, GitHub Copilot or OpenRouter, or paste
+2. **Connect a model.** Open **Settings › Providers** and sign in with ChatGPT, GitHub Copilot or OpenRouter, or paste
    a key, or point it at LM Studio or Ollama on your machine.
 3. **Give it a job.** Pick **Assistant** for files, documents and the web, or **Code** for a project folder.
 
@@ -192,7 +192,8 @@ report page follows the same path.</sub>
 
 The model thinks. The environment does the rest — with real parts, not simulations.
 
-- **Hands.** A real browser with its own tabs and profile, a real terminal, real writers for `.docx`, `.xlsx` and
+- **Hands.** A real browser with its own tabs and profile — or the Chrome or Edge you are signed into, connected through an
+  extension, where the agent opens its own tabs and never touches yours — a real terminal, real writers for `.docx`, `.xlsx` and
   `.pptx`, and a real cut room. It does not describe the spreadsheet to you — it writes the file and opens it to look.
 - **Eyes.** OCR and document readers that read a scanned page instead of asking a vision model to guess, and a page
   captured as it was instead of remembered.
@@ -256,7 +257,7 @@ about you.
   room's notes, one note per day of work, and the routes it has seen you repeat — written where you can open, edit,
   copy into another agent, or delete them. Nothing it learns is trapped in a format only Aetox reads.
 
-Where it runs is your choice, and so is the model: 31 providers, cloud and local, asked for their model lists at run
+Where it runs is your choice, and so is the model: 33 providers, cloud and local, asked for their model lists at run
 time so a new model appears without a new Aetox. Today the whole of it runs on your machine.
 [Every provider](https://aetox-landing.pages.dev/features/#models)
 
@@ -311,10 +312,9 @@ when it opens one, so fifty skills cost what five cost, and adding an MCP server
 schemas. Every agent can take its own skills and servers, separately.
 
 Where a job needs the whole picture we do not make the model ask for it a slice at a time — the breadth is handed
-over once, up front, and the job finishes in one turn. What rides on every round is capped instead: the tool block is
-held under an **8,600-token** ceiling by a test, and a fresh install measures **26 tools / ~7,238 tokens** inside it.
-The schemas of tools the job has not reached for stay on the shelf behind `tool_view` — withholding 11 of them took
-the block from 12,400 to **8,600 tokens** in 1.11.0.
+over once, up front, and the job finishes in one turn. What rides on every round is kept small instead: the schemas of
+tools the job has not reached for stay on the shelf behind `tool_view`. Withholding 11 of them took the tool block from
+12,400 to 8,600 tokens in 1.11.0; it has grown since, and a fresh install of 1.11.104 measures **30 tools / ~9,329 tokens**.
 
 Work that keeps checking itself still sends its conversation again each round, and most of that is cached input at a
 fraction of the price. The [1.10.0 report](docs/reports/coding-harness-1.10.0/README.en.md) is the last full
@@ -324,7 +324,8 @@ measurement of that split; it is not re-run on every release.
 
 - **Jobs that read a whole project, or run long** → the large model has the edge
 - **Routine jobs you repeat** → the small model is enough, and the system makes up the difference
-- **Everything runs on Windows** — the screen, the browser and the computer-use layer are all Win32
+- **Windows and Linux** — the app, its browser and its terminal run on both; control of other programs on the computer is
+  Windows only
 
 <sub>Rounds swing 1.5–2.5 points, so a gap of a few points reads as a tie · the method and every round are in
 [the report](docs/reports/coding-harness-1.10.0/README.en.md)</sub>
@@ -333,7 +334,8 @@ measurement of that split; it is not re-run on every release.
 
 **Do I need an expensive model?** — Not for every job. Aetox harness is tuned together with the skills that ship inside it, so small and mid-sized models land close to a large one. A large model slips and forgets too — which is what makes the skills worth more: the same model, fewer misses. Switch models to fit the job.
 
-**How is this different from Claude Code or Codex?** — Nothing ties you to one provider: you switch models per job, and the system manages the context itself instead of sending everything into the model every round.
+**How is this different from Claude Code or Codex?** — Nothing ties you to one provider: you switch models per job — or let
+Claude Code itself run a chat inside Aetox ([other engines](#other-engines)) — and the system manages the context itself instead of sending everything into the model every round.
 
 **How do I know it is actually better?** — Don't take it on trust — [the numbers](#measured-results) and the [reports](docs/reports/README.md) are published, prompts, starting files and hidden tests included. Run any task yourself.
 
@@ -341,22 +343,34 @@ measurement of that split; it is not re-run on every release.
 
 | | What it does | More |
 |:---|:---|:---|
-| **Developer** | Agent mode works through your project; Editor mode lets you write while it helps. Language servers, Git, a real terminal | [Code](https://aetox-landing.pages.dev/features/#code) |
+| **Developer** | It works through your project: reads it, edits files, runs the project's own tests. Language servers, Git, a real terminal | [Code](https://aetox-landing.pages.dev/features/#code) |
 | **Assistant** | Meetings, receipts, research and data become files that open: summaries, Excel, Word, PowerPoint | [Assistant](https://aetox-landing.pages.dev/features/#assistant) |
 | **Teams** | Hand a whole job to a ready-made team; see who did what, what each handed over and what it cost | [Teams](https://aetox-landing.pages.dev/features/#teams) |
 | **Studio** | A long video becomes short clips with subtitles you keep editing | [Studio](https://aetox-landing.pages.dev/features/#studio) |
 | **Phone** | Your PC's Aetox on Android or iPhone; keys never leave the PC | [Phone setup](https://aetox-landing.pages.dev/download/#mobile-preview) |
+| **Other engines** | A Code chat can be run by a coding CLI already on your computer: Claude Code, OpenCode, Devin and seven more | [Below](#other-engines) |
+| **Usage stats** | Tokens, cache rate, calls and estimated cost by day and model, recorded on this machine only. Every skill shows how often it was opened in 30 days | Settings › Usage stats |
 | **CLI** | The Code desk in your terminal, sharing the app's keys, chats and memory. `aetox chat "…"` does one job and exits; `--test` tries a changed skill or agent without touching your data | [CLI](https://aetox-landing.pages.dev/docs/cli/) |
 
 The interface ships in **English, Thai and Chinese**.
 
 ## Models
 
-31 providers, cloud and local. ChatGPT (Codex), GitHub Copilot and OpenRouter sign in; the rest take an API key or a
+33 providers, cloud and local. ChatGPT (Codex), GitHub Copilot and OpenRouter sign in; the rest take an API key or a
 local server address. LM Studio and Ollama get the same tools as a frontier model. Switch model mid-chat and the whole
 context comes along.
 
-Pictures can stay on your machine too: point Aetox at ComfyUI or Stable Diffusion WebUI (Forge Neo, Forge or A1111)
+### Other engines
+
+A chat on the Code side does not have to be run by Aetox's own agent. **Code › External Adapters** lists the coding CLIs Aetox
+can start — Claude Code, OpenCode, Antigravity, Devin, Cursor, Cline, Kimi Code, GitHub Copilot, Mistral Vibe and Hermes —
+and shows which are ready, which need a sign-in and which are not installed. Pick one and it runs that chat with its own
+account, model and permission modes. Claude Code, OpenCode and Antigravity can also be given Aetox's tools; the others use
+their own.
+
+### Local pictures
+
+Pictures can stay on your machine too: let the app download a model (Z-Image Turbo, on Windows), or point it at ComfyUI or Stable Diffusion WebUI (Forge Neo, Forge or A1111)
 and it draws on your own GPU, FLUX.2 klein included. [Local pictures](docs/LOCAL-IMAGES.md)
 
 > **Free to use, not free cloud inference.** Real work needs a model: an account or key you already have, or a local
@@ -367,11 +381,11 @@ and it draws on your own GPU, FLUX.2 klein included. [Local pictures](docs/LOCAL
 | Channel | Install | Updates |
 |:---|:---|:---|
 | **Microsoft Store** | [Store page](https://apps.microsoft.com/detail/9N4KKBRRSCZZ) or `winget install --id=9N4KKBRRSCZZ --source=msstore` | Windows updates it |
-| **Installer** | [aetox-amd64-installer.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe) | In the app: **Download the update → Restart to update** |
+| **Installer** | [aetox-amd64-installer.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe) | The app downloads it in the background; press **Restart to update** |
 | **Aetox CLI** | [aetox-cli-setup.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-setup.exe) | Per user, no admin rights, adds itself to PATH |
 | **Scoop** | `scoop install https://raw.githubusercontent.com/Mikedev115/Aetox-Harness/main/scoop/aetox.json` | `scoop update aetox` |
 | **Linux .deb** (Ubuntu 22.04+, Debian 12+) | `aetox_<version>_amd64.deb` from [Releases](https://github.com/Mikedev115/Aetox-Harness/releases/latest), then `sudo apt install ./aetox_*_amd64.deb` | Install the next .deb the same way; the app links to it |
-| **Linux portable** | [aetox-linux-amd64-portable.tar.gz](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-linux-amd64-portable.tar.gz), unpack anywhere you can write | In the app: **Download the update → Restart to update** |
+| **Linux portable** | [aetox-linux-amd64-portable.tar.gz](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-linux-amd64-portable.tar.gz), unpack anywhere you can write | The app downloads it in the background; press **Restart to update** |
 
 The installer is not code-signed yet, so Windows may show **"Windows protected your PC"**: choose **More info →
 Run anyway**, or use the Store build, which Microsoft signs. Portable zip, antivirus notes and what to do when an
@@ -385,6 +399,8 @@ update does not take: [the update guide](docs/UPDATING.md).
 - **You choose how much it may do** — Ask · Unsafe only · Full access. The first two stop before anything is
   published outside or a program is closed by name. Full access does not: it still asks only before opening a `.env`
   file and before the first login to another machine.
+- **Control of other programs is off until you turn it on** — *Allow control of my computer*, on the **Programs** page. While it
+  is off the model does not have the tool at all.
 - **Secret files are refused** — `.ssh`, `.aws`, Windows credential stores, browser profiles and Aetox's own key
   files cannot be opened by any tool.
 - **What enforces it** — these rules are checks inside Aetox's own code, not an operating-system sandbox. For a

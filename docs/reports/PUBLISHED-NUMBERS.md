@@ -22,26 +22,30 @@
 > <https://aetox-landing.pages.dev/> (ย้ายออกจาก `docs/index.html` เมื่อ 11 ก.ย. 2026 —
 > ที่นี่เหลือหน้า redirect กับ `privacy.html` ซึ่ง URL จดไว้กับ Microsoft Store จึงย้ายไม่ได้)
 >
-> ตัวเลขในรีโปนั้นอยู่ 3 ที่: `lib/i18n/en.ts` + `th.ts` (ข้อความ) · `components/Weight.tsx`
-> (`KPI_VALUES` กับตารางขนาดคู่แข่ง) · `components/UseCases.tsx` (ตัวเลขของเคส ไม่ใช่ของแอป)
-> ส่วน `lib/version.ts` **ไม่มีสำเนาเลขรุ่นเลย** และ `lib/site.ts` เก็บแค่ที่อยู่ลิงก์ขาออก ไม่มีตัวเลข
+> ตัวเลขของแอปในรีโปนั้นรวมอยู่ที่เดียวแล้ว คือ `src/lib/numbers.ts` ข้อความใน `src/lib/i18n/` (`en.ts` · `th.ts` · `zh.ts`)
+> เขียนเป็น `{DISK_MB}` แล้วดึงค่าจากไฟล์นั้น · ที่ยังพิมพ์ตรง ๆ คือขนาดคู่แข่ง (`src/lib/components/Weight.svelte`)
+> และตัวคูณท้ายกราฟในไฟล์ข้อความ · `src/lib/version.ts` อ่านเลขรุ่นจาก GitHub Releases ตอนบิลด์ ·
+> `src/lib/site.ts` เก็บลิงก์ขาออกกับ `MOBILE_VERSION`
+>
+> README มีสามภาษา (`README.md` · `README.th.md` · `README.zh.md`) แก้ตัวเลขต้องแก้ครบทั้งสาม
+> ที่อยู่ทั้งตารางตรวจใหม่ 24 ธ.ค. 2026 กับ v1.11.104
 
 | ตัวเลข | อยู่ที่ | วัดใหม่ด้วย | บังคับ |
 |:---|:---|:---|:---|
-| **เวอร์ชัน** | `internal/version` · `desktop/wails.json` · `scoop/aetox.json` · README ทั้งสอง (หัวข้อสถานะ) | `go test ./internal/version` · แลนดิ้งเพจไม่มีสำเนาให้ตรวจ (`lib/version.ts` อ่าน GitHub Releases ตอน build) | 🔒 |
-| **จำนวนเครื่องมือ + ตารางเครื่องมือ** | README ทั้งสอง (§มันทำอะไรได้บ้างทั้งหมด) · `aetox-landing` (`components/Weight.tsx` — `KPI_VALUES` · การ์ดใน `lib/i18n`) · `ARCHITECTURE.md` (ไดอะแกรม) | `go test ./internal/engine -run TestPrintReadmeToolTable -v` (+ `browser`/`computer` ที่หน้าต่างให้ยืม — ไม่อยู่ใน registry ของเครื่องยนต์) — พิมพ์ตารางออกมาให้ก๊อป | ✋ |
-| **โทเคนของบล็อกเครื่องมือ + เพดาน** | README ทั้งสอง · `aetox-landing` (`lib/i18n/en.ts` + `th.ts`) | `go test ./internal/engine -run TestTheToolBlockStaysWithinItsBudget -v` | ✋ |
-| **จำนวนเทสต์** | README ทั้งสอง (badge + ตาราง "วัดมา ไม่ใช่อ้าง") · `aetox-landing` (การ์ดสถิติ) | `go test ./... -count=1` · `cd desktop/frontend && npx vitest run` | ✋ |
-| **จำนวนผู้ให้บริการ + รายชื่อ** | README ทั้งสอง (จุดเด่น + §ผู้ให้บริการ) · `aetox-landing` (`lib/i18n` — ข้อความ "19 providers") | `internal/provider/catalog.go` — `canonicalOrder` | ✋ |
-| **จำนวนเอเจน + ซับเอเจน** | README ทั้งสอง (§ทีมงาน) — **รีโป landing ไม่มีตัวเลขนี้** | นับ `internal/subagent/profiles/agents/*/` และ `internal/subagent/profiles/subagents/*.md` · `go test ./internal/subagent` ผูกจำนวนไว้ที่ตัวโปรไฟล์ — **แต่ยังไม่ตรวจ README** ต่างจาก `go test ./internal/version` ที่อ่าน README จริง | ✋ |
-| **ขนาด `aetox.exe`** | README ทั้งสอง (4 จุด: ย่อหน้าเปิด · ตารางวัด · ตารางเทียบ Zed · ย่อหน้าวิธีวัด) · `BENCHMARK.md` §4 · `PLATFORM-SUPPORT.md` · `ROADMAP.md` · `aetox-landing` **3 ที่** ในรีโปนั้น (`components/Weight.tsx` ตารางบวก `KPI_VALUES` · `lib/i18n` การ์ดสถิติและ FAQ) | โหลด portable zip ของรุ่นนั้น แตกออก อ่านขนาดไฟล์เดียวข้างใน | 📦 |
-| **ขนาดตัวติดตั้ง** | README ทั้งสอง (§ติดตั้ง + ตารางวัด) · `BENCHMARK.md` §4 · `aetox-landing` (การ์ดสถิติ · ขั้นตอนติดตั้ง) | `gh release view --json assets` | 📦 |
-| **ตัวคูณ "เล็กกว่า X กี่เท่า"** | `BENCHMARK.md` §4 · `PLATFORM-SUPPORT.md` · `aetox-landing` (`lib/i18n/en.ts` + `th.ts` — ข้อความท้ายกราฟ) | หารใหม่ทุกครั้งที่ขนาดเปลี่ยน — **นี่คือช่องที่พลาดมาแล้วสองรอบ** | ✋ |
-| **ขนาดคู่แข่ง** | `BENCHMARK.md` §4 · `aetox-landing` (`components/Weight.tsx` — ค่า `mb` กับความกว้าง `w`) · README ทั้งสอง (ตาราง Zed) | ลงโปรแกรมจริงแล้ววัดจากโฟลเดอร์ติดตั้ง ([BENCHMARK.md](BENCHMARK.md) ข้อ 5 บอกว่าห้ามนับอะไร) | ✋ |
-| **RAM · เวลาเปิด · จำนวน process** | README ทั้งสอง (แถว ⁽ᵈ⁾) · `BENCHMARK.md` · `aetox-landing` | รีบูตก่อน แล้ว `.\bench.ps1 -Start` | ✋ |
-| **ประกอบหนึ่งเทิร์น** | README ทั้งสอง (ตารางวัด) | `.\bench.ps1 -Engine` | ✋ |
-| **ผลวัดงานโค้ด** (CWEval · SlopCodeBench · จำนวนรัน) | README ทั้งสอง (จุดเด่นข้อ 4 · §ผลวัดงานโค้ด · §ผลวัด) · badge ด้านบน README — ตารางเต็มอยู่ในรายงานเท่านั้น README มีแค่สรุปและลิงก์ · **แลนดิ้งเพจไม่มีตัวเลขนี้** | ฉบับล่าสุดตาม[หน้ารวมรายงาน](README.md) · วัดใหม่ด้วย `scripts/behavior-bench.py` (หัวข้อ 5 ของรายงาน) · ตรวจลิงก์ `python scripts/check-report-links.py` | ✋ |
-| **ตัวเลขงานทีม** (บริบทตัวหลัก 107k แทน 190k · เร็วขึ้น 8 นาที · ลูกมือลดค่าใช้จ่าย 6% และ 18–30%) | README ทั้งสอง (§วัดทั้งระบบ) · [WINS.md](WINS.md) §4 | log `aetox-20261004-020837.log` กับตาราง `token_usage` · `tool_runs` · `plans` ใน `aetox.db` — งานจริงรอบเดียว ไม่ได้วัดซ้ำทุกรุ่น | ✋ |
+| **เวอร์ชัน** | `internal/version` · `desktop/wails.json` · `scoop/aetox.json` · `scoop/aetox-cli.json` — README ไม่มีเลขรุ่นแล้วตั้งแต่ 20 ต.ค. 2026 · `aetox-landing` (`RELEASED_VERSION` ใน `src/lib/numbers.ts` สคริปต์ปล่อยรุ่นเขียนให้) | `go test ./internal/version` | 🔒 |
+| **จำนวนเครื่องมือ** | README ทั้งสาม (§วิธีใช้ให้ได้ผล — ตัวเลขที่ส่งในหนึ่งคำขอ ไม่มีตารางเครื่องมือแล้ว) · `aetox-landing` (`TOOLS`) · `docs/internal/ARCHITECTURE.md` (ไดอะแกรม ฉบับเก่าที่ถูกแทนแล้ว) | ที่ส่งในหนึ่งคำขอ: คำสั่งในแถวถัดไป · ทั้งหมดที่ติดตั้งมา: `go test ./internal/engine -run TestPrintReadmeToolTable -v` (+ `browser`/`computer` ที่หน้าต่างให้ยืม — ไม่อยู่ใน registry ของเครื่องยนต์) — พิมพ์ตารางออกมาให้ก๊อป | ✋ |
+| **โทเคนของบล็อกเครื่องมือ + เพดาน** | README ทั้งสาม (§วิธีใช้ให้ได้ผล) · `aetox-landing` (`TOKENS_PER_REQUEST`) | `go test ./internal/engine -run TestTheToolBlockStaysWithinItsBudget -v` | ✋ |
+| **จำนวนเทสต์** | `aetox-landing` (`TESTS` · `TESTS_GO` · `TESTS_UI`) — README ไม่มีเลขนี้แล้ว | `go test ./... -count=1` · `cd desktop/frontend && npx vitest run` | ✋ |
+| **จำนวนผู้ให้บริการ + รายชื่อ** | README ทั้งสาม (§ขับเคลื่อนด้วย Aetox Harness + §โมเดล) · `aetox-landing` (`PROVIDERS` · `PROVIDERS_MORE`) | นับแถวใน `catalog` ของ `internal/provider/catalog.go` ไม่รวม `aetox` ที่ติดมากับแอป | ✋ |
+| **จำนวนสกิล + `/command`** | README ทั้งสาม (§ขับเคลื่อนด้วย Aetox Harness) · `aetox-landing` (พิมพ์ตรงใน `src/lib/i18n/`) | นับโฟลเดอร์ใน `internal/skill/skills/` และไฟล์ `.md` ใน `internal/command/presets/` | ✋ |
+| **ขนาดโปรแกรม (สองไฟล์รวมกัน)** | `BENCHMARK.md` §4 · `PLATFORM-SUPPORT.md` · `aetox-landing` (`DISK_MB` สคริปต์ปล่อยรุ่นเขียนให้) — README ไม่มีเลขขนาดแล้วตั้งแต่ 20 ต.ค. 2026 | โหลด portable zip ของรุ่นนั้น แตกออก รวมขนาด `aetox.exe` กับ `aetox-engine.exe` | 📦 |
+| **ขนาดตัวติดตั้ง** | `BENCHMARK.md` §4 · `aetox-landing` (`INSTALLER_MB` สคริปต์ปล่อยรุ่นเขียนให้) | `gh release view --json assets` | 📦 |
+| **ตัวคูณ "เล็กกว่า X กี่เท่า"** | `BENCHMARK.md` §4 · `PLATFORM-SUPPORT.md` · `aetox-landing` (`src/lib/i18n/` ทั้งสามภาษา — ข้อความท้ายกราฟ · การ์ด VS Code ใน `Bento.svelte` หารเอง) | หารใหม่ทุกครั้งที่ขนาดเปลี่ยน — **นี่คือช่องที่พลาดมาแล้วสองรอบ** | ✋ |
+| **ขนาดคู่แข่ง** | `BENCHMARK.md` §4 · `aetox-landing` (`src/lib/components/Weight.svelte` — ค่า `mb` กับความกว้าง `w`) | ลงโปรแกรมจริงแล้ววัดจากโฟลเดอร์ติดตั้ง ([BENCHMARK.md](BENCHMARK.md) ข้อ 5 บอกว่าห้ามนับอะไร) | ✋ |
+| **RAM · เวลาเปิด · จำนวน process** | `BENCHMARK.md` §6–7 เท่านั้น — README กับเว็บไม่มีเลขนี้แล้ว | รีบูตก่อน แล้ว `.\bench.ps1 -Start` | ✋ |
+| **ประกอบหนึ่งเทิร์น** | `aetox-landing` (`TURN_MS`) — README ไม่มีเลขนี้แล้ว | `.\bench.ps1 -Engine` | ✋ |
+| **ผลวัดงานโค้ด** (CWEval · SlopCodeBench · จำนวนรัน) | README ทั้งสาม (§ผลที่วัดได้) — ตารางเต็มอยู่ในรายงานเท่านั้น README มีแค่สรุปและลิงก์ · [WINS.md](WINS.md) §1 · `aetox-landing` (`SECURE_*` · `MULTI_*` · `CHEAP_*` · `HOLE_*` และ `CODING_SECURE` · `SECURITY_SKILL` ใน `src/lib/numbers.ts`) | ฉบับล่าสุดตาม[หน้ารวมรายงาน](README.md) · วัดใหม่ด้วย `scripts/behavior-bench.py` (หัวข้อ 5 ของรายงาน) · ตรวจลิงก์ `python scripts/check-report-links.py` | ✋ |
+| **ตัวเลขงานทีม** (บริบทตัวหลัก 107k แทน 190k · เร็วขึ้น 8 นาที · ลูกมือลดค่าใช้จ่าย 6% และ 18–30%) | README ทั้งสาม (§ผลที่วัดได้ — เฉพาะ 107k แทน 190k) · [WINS.md](WINS.md) §4 · `aetox-landing` (`CTX_HELPERS` · `CTX_ALONE` · `HELPER_SAVE`) | log `aetox-20261004-020837.log` กับตาราง `token_usage` · `tool_runs` · `plans` ใน `aetox.db` — งานจริงรอบเดียว ไม่ได้วัดซ้ำทุกรุ่น | ✋ |
 
 ---
 
@@ -50,15 +54,15 @@
 > ครึ่งที่เป็นตัวเลขอยู่ข้างล่างนี้ · ครึ่งที่เป็นขั้นตอนการปล่อยรุ่น (tag, เอาออกจาก draft,
 > **อัป .msix ขึ้น Partner Center**, เติม scoop hash) อยู่ที่ `docs/RELEASING.md` (เอกสารภายใน)
 
-1. `go test ./...` — เวอร์ชันในหกไฟล์ตรงกันหรือยัง
-2. รอ CI ปล่อย artifact แล้ว `gh release view --json assets` → ขนาดตัวติดตั้ง
-3. โหลด zip แตกออก อ่านขนาด `aetox.exe`
+1. `go test ./internal/version` — เวอร์ชันในสี่ไฟล์ตรงกันหรือยัง
+2. `scripts/release-local.ps1` บิลด์และเผยแพร่จากเครื่อง (ไม่มี CI ปล่อยรุ่นแล้ว) จากนั้น `gh release view --json assets` → ขนาดตัวติดตั้ง
+3. โหลด zip แตกออก รวมขนาด `aetox.exe` กับ `aetox-engine.exe`
 4. **ถ้าขนาดเปลี่ยน หารตัวคูณใหม่ทุกตัว** ไม่ใช่แค่แก้ตัวตั้ง
 5. ลงผลใน [BENCHMARK.md](BENCHMARK.md) ข้อ 13 ก่อน แล้วค่อยยกขึ้น README กับเว็บ
-6. **ป้ายเวอร์ชันบนเว็บตามเองภายในหนึ่งวัน** — `aetox-landing/.github/workflows/deploy.yml` build ทุกวัน
-   (ตั้งแต่ 27 ก.ย. 2026 หลังเว็บค้างที่ v1.7.5 ตอนปล่อย v1.9.0 แล้ว) เพราะรีโปนี้ไม่เคยยิง
-   `repository_dispatch` ชนิด `aetox-release` · อยากให้ขึ้นทันทีก็สั่ง deploy มือ ·
-   **เลขตัวอื่นบนเว็บไม่ขยับตาม** อยู่ใน `lib/numbers.ts` ของรีโปนั้น ต้องแก้มือทุกรุ่น
+6. **ป้ายเวอร์ชัน ขนาดสองตัว และวันที่บนเว็บขยับเองตอนปล่อยรุ่น** — `release-local.ps1` เรียก
+   `update-landing-numbers.ps1` เขียน `src/lib/numbers.ts` แล้วยิง `repository_dispatch` ชนิด `aetox-release`
+   (เว็บ build ทุกวันอยู่แล้วเป็นทางสำรอง) · **เลขตัวอื่นในไฟล์นั้นไม่ขยับตาม** (เครื่องมือ โทเคน เทสต์
+   ผู้ให้บริการ) และตัวคูณท้ายกราฟใน `src/lib/i18n/` ก็ไม่ขยับ ต้องแก้มือ
 
 ข้อ 4 คือข้อที่พลาดมาแล้วสองรอบ ทั้งสองรอบตัวตั้งถูกแก้ ตัวคูณไม่ถูกแก้
 และทั้งสองรอบตัวคูณที่ค้างอยู่เข้าข้างเราทุกตัว
@@ -70,7 +74,7 @@
 
 ## ที่ยังไม่มีใครบังคับ และควรบังคับ
 
-จำนวนเครื่องมือ ตารางเครื่องมือ และโทเคนของบล็อก — ทั้งสามอย่างนี้โปรแกรมตอบเองได้ทั้งหมด
+จำนวนเครื่องมือและโทเคนของบล็อก — ทั้งสองอย่างนี้โปรแกรมตอบเองได้ทั้งหมด
 แต่ยังต้องก๊อปด้วยมือ เทสต์ที่อ่าน README แล้วเทียบกับทะเบียนจริงจะปิดช่องนี้ได้ทั้งช่อง
 และเป็นเทสต์ที่เขียนได้จริง ต่างจากขนาดไฟล์ที่ต้องรอ artifact
 
@@ -78,7 +82,12 @@
 เทสต์ในรีโปนี้จึงอ่านไปไม่ถึง และปิดได้แค่ README กับ `ARCHITECTURE.md` · ส่วนเว็บต้องมีเทสต์
 ของตัวเองในรีโปนั้นหรือไม่มีเลย สองทางนั้นต่างกันที่ตัวเลขจะค้างโดยไม่มีใครรู้ หรือค้างแล้วมีคนรู้
 
-**ที่ค้างอยู่จริงตอนนี้ — ตรวจ 11 ก.ย. 2026** — `TestPrintReadmeToolTable` กับ
+**ตรวจ 24 ธ.ค. 2026 (v1.11.104)** — บล็อกเครื่องมือของเครื่องที่เพิ่งติดตั้งวัดได้ **30 tools / ~9,329 tokens**
+เกินเพดาน 8,800 (`TestTheToolBlockStaysWithinItsBudget` แดง) · `TestPrintReadmeToolTable` นับ **47 tools** ที่ติดตั้งมา
+ส่วนต่างคือตัวที่อยู่บนชั้นจนกว่าจะถูกเรียก · **เว็บยังเขียน 35 tools / 10,700 tokens และเทสต์ 5,754** ซึ่งเป็นค่าของ
+v1.7.2 (17 ก.ย. 2026) · รายการข้างล่างเป็นบันทึกตามวันที่ของมัน
+
+**ที่ค้างอยู่ ณ 11 ก.ย. 2026** — `TestPrintReadmeToolTable` กับ
 `TestTheToolBlockStaysWithinItsBudget` ตอบ **34 tools / ~9,882 tokens** ขณะที่ README เขียน
 28 / ~7,527 และเว็บเขียน 31 / 8,477 · สามที่สามค่า และไม่มีอะไรเทียบให้ตรงกันได้เลย
 

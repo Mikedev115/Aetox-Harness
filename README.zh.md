@@ -69,8 +69,8 @@ Aetox Harness 是运行在你电脑上的 AI 工作环境 —— 把模型、技
 <p align="center">
   <strong><a href="https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe">下载 Windows 安装程序（.exe）</a></strong>
   · <a href="https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-setup.exe">Aetox CLI</a>
-  · <a href="#安装">Scoop 与便携版</a><br>
-  Windows 10 及以上 · x64 · 免费使用 · 用你已有的模型，或在本地免费跑一个
+  · <a href="#安装">Scoop、便携版与 Linux</a><br>
+  Windows 10 及以上 · Linux（Ubuntu 22.04+、Debian 12+）· x64 · 免费使用 · 用你已有的模型，或在本地免费跑一个
 </p>
 
 <p align="center">
@@ -90,7 +90,7 @@ Aetox Harness 是运行在你电脑上的 AI 工作环境 —— 把模型、技
 ## 开始使用
 
 1. **安装** 从 Microsoft Store 或上面的安装程序。只选一条渠道并一直用它：Store 版和安装程序版各自保存设置、对话和密钥。
-2. **接上模型** 打开 **设置 › 模型**，用 ChatGPT、GitHub Copilot 或 OpenRouter 登录，或粘贴 key，
+2. **接上模型** 打开 **设置 › 服务商**，用 ChatGPT、GitHub Copilot 或 OpenRouter 登录，或粘贴 key，
    或指向你机器上的 LM Studio 或 Ollama。
 3. **交一件事** 选 **助手** 处理文件、文档和网页，或选 **代码** 打开一个项目文件夹。
 
@@ -174,7 +174,7 @@ Aetox Harness 是运行在你电脑上的 AI 工作环境 —— 把模型、技
 
 模型负责思考，其余由环境完成 —— 而且用的是真东西，不是模拟。
 
-- **手** 自带标签页和配置的真实浏览器、真实终端、真正写出 `.docx` `.xlsx` `.pptx` 的工具，以及真实的剪辑室。
+- **手** 自带标签页和配置的真实浏览器（也可以通过扩展接上你已登录的 Chrome 或 Edge，agent 只开自己的标签页，不碰你的）、真实终端、真正写出 `.docx` `.xlsx` `.pptx` 的工具，以及真实的剪辑室。
   它不会向你描述表格 —— 它把文件写出来，再打开看
 - **眼** OCR 和文档读取器直接读扫描页，而不是让视觉模型去猜；读的是当时截下来的页面，而不是凭记忆
 - **模型不可能知道的事** 技能里存着：幻灯片 1280×720 的画幅、攻击者怎么绕过路径检查、泰国发票怎么进位、每门语言的版面标准 ——
@@ -223,7 +223,7 @@ skill 是引导，不是枷锁。它既不规定，也不限制：它给模型�
   笔记，以及它看见你重复的路径 —— 都写在你能打开、修改、拷给别的 agent 或直接删掉的地方。它学到的东西没有一样
   被锁在只有 Aetox 能读的格式里
 
-在哪里运行由你决定，模型也是你的：31 个 provider，云端和本地，模型列表在运行时向 provider 询问，
+在哪里运行由你决定，模型也是你的：33 个 provider，云端和本地，模型列表在运行时向 provider 询问，
 所以新模型不用等 Aetox 发新版。今天全部都在你的电脑上跑。
 [全部 provider](https://aetox-landing.pages.dev/features/#models)
 
@@ -269,13 +269,13 @@ Aetox 没有让模型变聪明的魔法 —— 它按架构把模型的能力榨
 prompt 按每一项活重新组装，不是一开始就整块发出，也不会处理这项活用不到的部分 —— 你的个人资料随每次请求发出，其余的东西（分支、路线、某天的笔记）只在任务需要时才打开。记忆、技能和 MCP 全部建立在同一套架构之下。
 
 技能正文和工具 schema 不会一次发出。模型看到的是一个只有名字的架子，真打开时才为正文付费，
-所以五十个技能和一个技能同价；增加一个 MCP 服务器增加的是名字，不是整套 schema。
+所以五十个技能和五个技能同价；增加一个 MCP 服务器增加的是名字，不是整套 schema。
 而且每个 agent 都可以各自选择要接的技能和 MCP。
 
 需要看到全局的活，我们不让模型一片一片地要，而是从头一次把广度交出去，活在一次对话里做完。
-随每轮一起发出去的部分则是有上限的：工具块有测试强制的 **8,600 token** 上限，全新安装实测
-**26 个工具 / ~7,238 token**；这项活还没碰到的工具，schema 就留在架子上，由 `tool_view` 开门 ——
-1.11.0 把 11 个工具收起后，这一块从 12,400 降到 **8,600 token**。
+随每轮一起发出去的部分则尽量压小：这项活还没碰到的工具，schema 就留在架子上，由 `tool_view` 开门。
+1.11.0 把 11 个工具收起后，工具块从 12,400 降到 8,600 token；之后它又有所增长，
+全新安装的 1.11.104 实测 **30 个工具 / ~9,329 token**。
 
 要反复检查自己成果的活，每轮仍会把对话再发一次，其中大部分是缓存输入，价格低好几倍。
 这份分项最后一次完整测量是 [1.10.0 报告](docs/reports/coding-harness-1.10.0/README.en.md)，不是每个版本都重测。
@@ -284,7 +284,7 @@ prompt 按每一项活重新组装，不是一开始就整块发出，也不会�
 
 - **要读整个项目、或连续跑很久的活** → 大模型占优
 - **重复做的日常活** → 小模型够用，系统会补上差的部分
-- **一切都跑在 Windows 上** —— 屏幕、浏览器和电脑控制层全是 Win32
+- **Windows 和 Linux 都能用** —— 应用、浏览器和终端在两个系统上都能跑；控制电脑上的其他程序只支持 Windows
 
 <sub>每轮的分数摆动 1.5–2.5 个点，差几个点就当作打平 · 测量方法和每一轮结果都在
 [报告里](docs/reports/coding-harness-1.10.0/README.en.md)</sub>
@@ -293,7 +293,7 @@ prompt 按每一项活重新组装，不是一开始就整块发出，也不会�
 
 **一定要用贵的模型吗** —— 不必每个任务都用。Aetox harness 与随装带的 skill 一起调过，小模型和中型模型做出来的结果能贴近大模型。大模型也会失手、也会忘事 —— 这正是 skill 更值钱的地方：同一个大模型，漏得更少。按任务换模型就行。
 
-**跟 Claude Code、Codex 有什么不同** —— 不绑定任何一家服务商：可以按任务换模型，上下文由系统自己管，而不是每一轮把所有东西都塞进模型。
+**跟 Claude Code、Codex 有什么不同** —— 不绑定任何一家服务商：可以按任务换模型，也可以让 Claude Code 自己在 Aetox 的对话里干活（[其他引擎](#其他引擎)），上下文由系统自己管，而不是每一轮把所有东西都塞进模型。
 
 **凭什么相信它真的更强** —— 不用相信 —— [数字](#测评结果)和[报告](docs/reports/README.md)全部公开，prompt、起始文件和隐藏测试都在里面，每道题都可以自己跑。
 
@@ -301,21 +301,32 @@ prompt 按每一项活重新组装，不是一开始就整块发出，也不会�
 
 | | 做什么 | 更多 |
 |:---|:---|:---|
-| **开发者** | Agent 模式替你推进整个项目；Editor 模式让你自己写、它在旁边帮。语言服务器、Git、真实终端 | [代码](https://aetox-landing.pages.dev/features/#code) |
+| **开发者** | 替你推进整个项目：读代码、改文件、跑项目自己的测试。语言服务器、Git、真实终端 | [代码](https://aetox-landing.pages.dev/features/#code) |
 | **助手** | 会议、收据、资料检索和原始数据，变成能打开的文件：摘要、Excel、Word、PowerPoint | [助手](https://aetox-landing.pages.dev/features/#assistant) |
 | **团队** | 把整件事交给现成的团队，看见谁做了什么、交回了什么、花了多少 | [团队](https://aetox-landing.pages.dev/features/#teams) |
 | **剪辑室** | 长视频变短片，带字幕，之后还能继续剪 | [剪辑室](https://aetox-landing.pages.dev/features/#studio) |
 | **手机** | 在 Android 或 iPhone 上用自己的 PC 上的 Aetox；密钥不离开 PC | [手机设置](https://aetox-landing.pages.dev/download/#mobile-preview) |
+| **其他引擎** | 「代码」一侧的对话可以交给你电脑上已有的编程 CLI 来跑：Claude Code、OpenCode、Devin 以及另外七个 | [见下文](#其他引擎) |
+| **使用统计** | 按天、按模型查看 token、缓存率、调用次数和估算费用，只记录在这台电脑上。每个技能还会显示 30 天内被打开过几次 | 设置里的使用统计页 |
 | **CLI** | 终端里的「代码」工作台，与应用共用密钥、对话和记忆。`aetox chat "…"` 做完一件事就退出；`--test` 可以试用刚改过的技能或代理，不碰你的数据 | [CLI](https://aetox-landing.pages.dev/zh/docs/cli/) |
 
 界面支持**英文、泰文和中文**。
 
 ## 模型
 
-31 个 provider，云端和本地。ChatGPT（Codex）、GitHub Copilot 和 OpenRouter 可以直接登录；其余的用 API key
+33 个 provider，云端和本地。ChatGPT（Codex）、GitHub Copilot 和 OpenRouter 可以直接登录；其余的用 API key
 或本地服务器地址。LM Studio 和 Ollama 拿到和前沿模型一样的一套工具。对话中途换模型，整个上下文跟着走。
 
-图片也可以留在你的机器上：把 Aetox 指向 ComfyUI 或 Stable Diffusion WebUI（Forge Neo、Forge 或 A1111），
+### 其他引擎
+
+「代码」一侧的对话不一定要由 Aetox 自己的 agent 来跑。**代码 › External Adapters** 列出 Aetox 能启动的编程 CLI：Claude Code、
+OpenCode、Antigravity、Devin、Cursor、Cline、Kimi Code、GitHub Copilot、Mistral Vibe 和 Hermes，并标明哪些可以直接用、
+哪些需要登录、哪些还没安装。选中之后，它用自己的账号、模型和权限模式来跑这个对话。Claude Code、OpenCode 和 Antigravity
+还可以使用 Aetox 的工具；其余的用它们自己的工具。
+
+### 本地出图
+
+图片也可以留在你的机器上：让应用自己下载模型（Windows 上的 Z-Image Turbo），或把 Aetox 指向 ComfyUI 或 Stable Diffusion WebUI（Forge Neo、Forge 或 A1111），
 用自己的 GPU 出图，包括 FLUX.2 klein。[本地出图](docs/LOCAL-IMAGES.md)
 
 > **免费使用，但不含免费云端推理。** 真正干活需要一个模型：你已有的账号或 key，或者本地模型。
@@ -326,9 +337,11 @@ prompt 按每一项活重新组装，不是一开始就整块发出，也不会�
 | 渠道 | 安装 | 更新 |
 |:---|:---|:---|
 | **Microsoft Store** | [Store 页面](https://apps.microsoft.com/detail/9N4KKBRRSCZZ) 或 `winget install --id=9N4KKBRRSCZZ --source=msstore` | Windows 负责更新 |
-| **安装程序** | [aetox-amd64-installer.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe) | 应用内：**下载更新 → 重启以更新** |
+| **安装程序** | [aetox-amd64-installer.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe) | 应用会在后台下载，按**重启以更新**即可 |
 | **Aetox CLI** | [aetox-cli-setup.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-setup.exe) | 装在用户目录，不需要管理员权限，自动加入 PATH |
 | **Scoop** | `scoop install https://raw.githubusercontent.com/Mikedev115/Aetox-Harness/main/scoop/aetox.json` | `scoop update aetox` |
+| **Linux .deb**（Ubuntu 22.04+、Debian 12+） | 从 [Releases](https://github.com/Mikedev115/Aetox-Harness/releases/latest) 下载 `aetox_<版本号>_amd64.deb`，然后 `sudo apt install ./aetox_*_amd64.deb` | 用同样的方式安装下一个 .deb，应用里有下载链接 |
+| **Linux 便携版** | [aetox-linux-amd64-portable.tar.gz](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-linux-amd64-portable.tar.gz)，解压到任何可写的位置 | 应用会在后台下载，按**重启以更新**即可 |
 
 安装程序还没有代码签名，所以 Windows 可能提示 **"Windows protected your PC"**：选 **More info → Run anyway**，
 或使用 Microsoft 签名的 Store 版。便携版 zip、杀毒软件相关说明，以及更新没生效时怎么办：
@@ -341,6 +354,7 @@ prompt 按每一项活重新组装，不是一开始就整块发出，也不会�
 - **密钥** 绑定你的 Windows 账号，并从日志和工具结果里剔除。
 - **能做多少由你决定** —— 每次都问 · 只问有风险的 · 完全放开。前两档在对外发布内容、按名字结束程序之前都会停下来问。完全放开则不问，
   只在打开 `.env` 文件和第一次登录另一台机器之前还会问。
+- **控制其他程序默认关闭，由你来打开** —— 开关是**程序**页上的*允许控制我的电脑*。关闭时，模型完全没有这个工具。
 - **绝不打开机密文件** —— `.ssh`、`.aws`、Windows 凭据存储、浏览器配置，以及 Aetox 自己的密钥文件，
   任何工具都打不开。
 - **靠什么保证** —— 这些是 Aetox 自己代码里的检查，不是操作系统的沙箱。如果机器上有不能丢的数据，

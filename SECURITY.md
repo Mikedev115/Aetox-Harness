@@ -9,7 +9,8 @@ This page says how to tell us about one, and what we will do about it.
 ## Supported versions
 
 The latest release is the one we fix. Aetox updates itself from inside the app (the Microsoft Store copy
-updates through Windows), so a fix reaches you in the next release rather than in a patch on an old one.
+updates through Windows; Scoop, the Aetox CLI and the Linux .deb are updated by hand, see
+[UPDATING.md](docs/UPDATING.md)), so a fix reaches you in the next release rather than in a patch on an old one.
 Older builds are not maintained.
 
 ## How to report a vulnerability
@@ -50,7 +51,7 @@ channel — no details, no steps, no proof of concept — and we will open one w
   that gate.
 - A prompt injection that only does what you already allowed. Report it if it crosses a permission
   boundary — that part is ours.
-- An attacker who already has administrator rights on your Windows account, or your unlocked machine.
+- An attacker who already has administrator (or root) rights on your account, or your unlocked machine.
 - Dependencies. Report those upstream; a note to us is welcome so we can bump the version.
 
 ## Choices that are not bugs
