@@ -69,8 +69,8 @@ Aetox Harness 是运行在你电脑上的 AI 工作环境 —— 把模型、技
 <p align="center">
   <strong><a href="https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe">下载 Windows 安装程序（.exe）</a></strong>
   · <a href="https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-setup.exe">Aetox CLI</a>
-  · <a href="#安装">Scoop、便携版与 Linux</a><br>
-  Windows 10 及以上 · Linux（Ubuntu 22.04+、Debian 12+）· x64 · 免费使用 · 用你已有的模型，或在本地免费跑一个
+  · <a href="#安装">macOS、Linux、Scoop 与便携版</a><br>
+  Windows 10 及以上 · macOS 12 及以上（Apple 芯片与 Intel）· Linux（Ubuntu 22.04+、Debian 12+）· 免费使用 · 用你已有的模型，或在本地免费跑一个
 </p>
 
 <p align="center">
@@ -202,7 +202,7 @@ Aetox 采用 **progressive disclosure** —— [Agent Skills 标准](https://age
 - 专用 Tool 以索引保存，真正的内容只在调用时才加载
 - 单个 Tool 的 token 消耗最多降低 10 倍
 - 可以自由添加 Tool，而不让 Context 膨胀
-- Skill 和专用指令：随装带 64 个 Skill 与 37 个 `/command`，系统列出名字，Agent 遇到那类工作时自己打开 —— 每个只占一行，正文等打开时才算
+- Skill 和专用指令：随装带 64 个 Skill 与 39 个 `/command`，系统列出名字，Agent 遇到那类工作时自己打开 —— 每个只占一行，正文等打开时才算
 - 架子上等着 152 个 MCP 服务器，其中一半在安装前就标明要花多少 token；加一个服务器只是多几个名字，不是多一整套 schema
 - 记忆按类别和细节分开，Agent 直接取到需要的部分，不必一次全部加载
 
@@ -284,7 +284,8 @@ prompt 按每一项活重新组装，不是一开始就整块发出，也不会�
 
 - **要读整个项目、或连续跑很久的活** → 大模型占优
 - **重复做的日常活** → 小模型够用，系统会补上差的部分
-- **Windows 和 Linux 都能用** —— 应用、浏览器和终端在两个系统上都能跑；控制电脑上的其他程序只支持 Windows
+- **Windows、macOS 和 Linux 都能用** —— 应用、浏览器和终端在三个系统上都能跑。Linux 上还没有：控制其他程序、朗读、
+  会议录音、应用窗口外的伙伴、框选屏幕提问，以及登录时自动启动
 
 <sub>每轮的分数摆动 1.5–2.5 个点，差几个点就当作打平 · 测量方法和每一轮结果都在
 [报告里](docs/reports/coding-harness-1.10.0/README.en.md)</sub>
@@ -339,26 +340,30 @@ OpenCode、Antigravity、Devin、Cursor、Cline、Kimi Code、GitHub Copilot、M
 | **Microsoft Store** | [Store 页面](https://apps.microsoft.com/detail/9N4KKBRRSCZZ) 或 `winget install --id=9N4KKBRRSCZZ --source=msstore` | Windows 负责更新 |
 | **安装程序** | [aetox-amd64-installer.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe) | 应用会在后台下载，按**重启以更新**即可 |
 | **Aetox CLI** | [aetox-cli-setup.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-setup.exe) | 装在用户目录，不需要管理员权限，自动加入 PATH |
+| **macOS 版 Aetox CLI** | [aetox-cli-darwin-universal.tar.gz](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-darwin-universal.tar.gz)，解压后运行 `./aetox-cli/aetox path add` | 把新版本解压覆盖原文件夹 |
 | **Scoop** | `scoop install https://raw.githubusercontent.com/Mikedev115/Aetox-Harness/main/scoop/aetox.json` | `scoop update aetox` |
+| **macOS**（12 及以上，Apple 芯片与 Intel） | 从 [Releases](https://github.com/Mikedev115/Aetox-Harness/releases/latest) 下载 `aetox_<版本号>_darwin_universal.dmg`，打开后把 Aetox Harness 拖进 Applications | 应用会在后台下载，按**重启以更新**即可 |
 | **Linux .deb**（Ubuntu 22.04+、Debian 12+） | 从 [Releases](https://github.com/Mikedev115/Aetox-Harness/releases/latest) 下载 `aetox_<版本号>_amd64.deb`，然后 `sudo apt install ./aetox_*_amd64.deb` | 用同样的方式安装下一个 .deb，应用里有下载链接 |
 | **Linux 便携版** | [aetox-linux-amd64-portable.tar.gz](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-linux-amd64-portable.tar.gz)，解压到任何可写的位置 | 应用会在后台下载，按**重启以更新**即可 |
 
 安装程序还没有代码签名，所以 Windows 可能提示 **"Windows protected your PC"**：选 **More info → Run anyway**，
-或使用 Microsoft 签名的 Store 版。便携版 zip、杀毒软件相关说明，以及更新没生效时怎么办：
+或使用 Microsoft 签名的 Store 版。Mac 应用还没有经过 Apple 公证：第一次打开时，进入
+**System Settings › Privacy & Security**，按 **Open Anyway**。便携版 zip、杀毒软件相关说明，以及更新没生效时怎么办：
 [更新指南](docs/UPDATING.md)。
 
 ## 安全与你的数据
 
 - **数据留在你的电脑上** —— 对话、文件、浏览器数据，以及它学到的一切都在你的磁盘上；中间没有我们的服务器，
   也不做统计。云端 provider 看到的，就是它的 API 本来会看到的内容。
-- **密钥** 绑定你的 Windows 账号，并从日志和工具结果里剔除。
+- **密钥** 由系统加密（Windows DPAPI、macOS 钥匙串、Linux 密钥环），并从日志和工具结果里剔除。没有密钥环的 Linux
+  机器不加密，文件只有你的用户能读。
 - **能做多少由你决定** —— 每次都问 · 只问有风险的 · 完全放开。前两档在对外发布内容、按名字结束程序之前都会停下来问。完全放开则不问，
   只在打开 `.env` 文件和第一次登录另一台机器之前还会问。
 - **控制其他程序默认关闭，由你来打开** —— 开关是**程序**页上的*允许控制我的电脑*。关闭时，模型完全没有这个工具。
-- **绝不打开机密文件** —— `.ssh`、`.aws`、Windows 凭据存储、浏览器配置，以及 Aetox 自己的密钥文件，
+- **绝不打开机密文件** —— `.ssh`、`.aws`、Windows、macOS 和 Linux 的密码存储、浏览器配置，以及 Aetox 自己的密钥文件，
   任何工具都打不开。
 - **靠什么保证** —— 这些是 Aetox 自己代码里的检查，不是操作系统的沙箱。如果机器上有不能丢的数据，
-  给 Aetox 单独的 API key，并放在虚拟机或 Windows Sandbox 里跑。
+  给 Aetox 单独的 API key，并放在虚拟机里跑。
 
 [安全细节](https://aetox-landing.pages.dev/safety/) · 发现安全问题？[SECURITY.md](SECURITY.md) 说明如何私下报告
 

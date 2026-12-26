@@ -77,8 +77,8 @@ brilliance. The model is yours; whichever one you have.
 <p align="center">
   <strong><a href="https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe">Download the Windows installer (.exe)</a></strong>
   · <a href="https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-setup.exe">Aetox CLI</a>
-  · <a href="#install">Scoop, portable zip and Linux</a><br>
-  Windows 10+ · Linux (Ubuntu 22.04+, Debian 12+) · x64 · Free to use · Bring your own model, or run one locally for free
+  · <a href="#install">macOS, Linux, Scoop and portable zip</a><br>
+  Windows 10+ · macOS 12+ (Apple silicon and Intel) · Linux (Ubuntu 22.04+, Debian 12+) · Free to use · Bring your own model, or run one locally for free
 </p>
 
 <p align="center">
@@ -230,7 +230,7 @@ model Anthropic describes — the profile rides with every request, and a branch
 - A specialised tool is kept as an index; the real detail loads only when it is called
 - A tool's token cost drops by up to 10×
 - Tools can be added freely, without swelling the context
-- Skills and specialised commands: 64 skills and 37 `/commands` ship with it, and the system names them — a line
+- Skills and specialised commands: 64 skills and 39 `/commands` ship with it, and the system names them — a line
   each in the prompt, the body only when a job opens it
 - 152 MCP servers wait on a shelf, half of them labelled with what they cost in tokens before you install one;
   a server adds names, not a whole set of schemas
@@ -324,8 +324,8 @@ measurement of that split; it is not re-run on every release.
 
 - **Jobs that read a whole project, or run long** → the large model has the edge
 - **Routine jobs you repeat** → the small model is enough, and the system makes up the difference
-- **Windows and Linux** — the app, its browser and its terminal run on both; control of other programs on the computer is
-  Windows only
+- **Windows, macOS and Linux** — the app, its browser and its terminal run on all three. Not on Linux yet: control of other
+  programs, reading aloud, meeting recording, the companion outside the window, asking from a screen region, starting at login
 
 <sub>Rounds swing 1.5–2.5 points, so a gap of a few points reads as a tie · the method and every round are in
 [the report](docs/reports/coding-harness-1.10.0/README.en.md)</sub>
@@ -383,28 +383,32 @@ and it draws on your own GPU, FLUX.2 klein included. [Local pictures](docs/LOCAL
 | **Microsoft Store** | [Store page](https://apps.microsoft.com/detail/9N4KKBRRSCZZ) or `winget install --id=9N4KKBRRSCZZ --source=msstore` | Windows updates it |
 | **Installer** | [aetox-amd64-installer.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe) | The app downloads it in the background; press **Restart to update** |
 | **Aetox CLI** | [aetox-cli-setup.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-setup.exe) | Per user, no admin rights, adds itself to PATH |
+| **Aetox CLI for macOS** | [aetox-cli-darwin-universal.tar.gz](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-darwin-universal.tar.gz), unpack, then `./aetox-cli/aetox path add` | Unpack the next one over the folder |
 | **Scoop** | `scoop install https://raw.githubusercontent.com/Mikedev115/Aetox-Harness/main/scoop/aetox.json` | `scoop update aetox` |
+| **macOS** (12 or later, Apple silicon and Intel) | `aetox_<version>_darwin_universal.dmg` from [Releases](https://github.com/Mikedev115/Aetox-Harness/releases/latest): open it and drag Aetox Harness to Applications | The app downloads it in the background; press **Restart to update** |
 | **Linux .deb** (Ubuntu 22.04+, Debian 12+) | `aetox_<version>_amd64.deb` from [Releases](https://github.com/Mikedev115/Aetox-Harness/releases/latest), then `sudo apt install ./aetox_*_amd64.deb` | Install the next .deb the same way; the app links to it |
 | **Linux portable** | [aetox-linux-amd64-portable.tar.gz](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-linux-amd64-portable.tar.gz), unpack anywhere you can write | The app downloads it in the background; press **Restart to update** |
 
 The installer is not code-signed yet, so Windows may show **"Windows protected your PC"**: choose **More info →
-Run anyway**, or use the Store build, which Microsoft signs. Portable zip, antivirus notes and what to do when an
+Run anyway**, or use the Store build, which Microsoft signs. The Mac app is not notarized by Apple yet: the first time, open
+**System Settings › Privacy & Security** and press **Open Anyway**. Portable zip, antivirus notes and what to do when an
 update does not take: [the update guide](docs/UPDATING.md).
 
 ## Safety and your data
 
 - **Your data stays on your machine** — chats, files, browser data and everything it has learned live on your disk;
   no server of ours in between and no analytics. A cloud provider sees what its API normally sees.
-- **Keys** are locked to your Windows account and stripped from logs and tool results.
+- **Keys** are encrypted by your system (Windows DPAPI, the macOS Keychain, the Linux keyring) and stripped from logs and
+  tool results. A Linux machine with no keyring keeps them in a file only your user can read, not encrypted.
 - **You choose how much it may do** — Ask · Unsafe only · Full access. The first two stop before anything is
   published outside or a program is closed by name. Full access does not: it still asks only before opening a `.env`
   file and before the first login to another machine.
 - **Control of other programs is off until you turn it on** — *Allow control of my computer*, on the **Programs** page. While it
   is off the model does not have the tool at all.
-- **Secret files are refused** — `.ssh`, `.aws`, Windows credential stores, browser profiles and Aetox's own key
-  files cannot be opened by any tool.
+- **Secret files are refused** — `.ssh`, `.aws`, the password stores of Windows, macOS and Linux, browser profiles and Aetox's own
+  key files cannot be opened by any tool.
 - **What enforces it** — these rules are checks inside Aetox's own code, not an operating-system sandbox. For a
-  machine with data you cannot lose, give Aetox an API key of its own and run it in a VM or Windows Sandbox.
+  machine with data you cannot lose, give Aetox an API key of its own and run it in a VM.
 
 [Safety in detail](https://aetox-landing.pages.dev/safety/) · Found a security problem? [SECURITY.md](SECURITY.md) says how to report it privately.
 

@@ -69,8 +69,8 @@ Aetox harness คือสภาพแวดล้อมที่ทำให้
 <p align="center">
   <strong><a href="https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe">ดาวน์โหลดตัวติดตั้ง Windows (.exe)</a></strong>
   · <a href="https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-setup.exe">Aetox CLI</a>
-  · <a href="#ติดตั้ง">Scoop, zip พกพา และ Linux</a><br>
-  Windows 10 ขึ้นไป · Linux (Ubuntu 22.04+, Debian 12+) · x64 · ใช้ฟรี · ใช้โมเดลที่คุณมี หรือรันโมเดลในเครื่องฟรี
+  · <a href="#ติดตั้ง">macOS, Linux, Scoop และ zip พกพา</a><br>
+  Windows 10 ขึ้นไป · macOS 12 ขึ้นไป (ชิป Apple และ Intel) · Linux (Ubuntu 22.04+, Debian 12+) · ใช้ฟรี · ใช้โมเดลที่คุณมี หรือรันโมเดลในเครื่องฟรี
 </p>
 
 <p align="center">
@@ -207,7 +207,7 @@ Aetox ใช้ **progressive disclosure** — หลักการของ[�
 - Tool เฉพาะทางจะถูกจัดเก็บเป็นดัชนี โหลดรายละเอียดจริงเฉพาะเมื่อเรียกใช้
 - ลดการใช้โทเค็นของ Tool ได้ถึง 10 เท่า
 - รองรับการเพิ่ม Tool ได้อย่างอิสระ โดยไม่ทำให้ Context บวม
-- Skill และคำสั่งเฉพาะทาง: มีสกิล 64 ตัวกับ `/command` 37 ตัวติดมากับรุ่น ระบบชี้ชื่อไว้ Agent เปิดเองเมื่อเจองานนั้น
+- Skill และคำสั่งเฉพาะทาง: มีสกิล 64 ตัวกับ `/command` 39 ตัวติดมากับรุ่น ระบบชี้ชื่อไว้ Agent เปิดเองเมื่อเจองานนั้น
   ชื่อหนึ่งบรรทัดต่อสกิล เนื้อหาส่งเมื่อถูกเปิดเท่านั้น
 - เซิร์ฟเวอร์ MCP 152 ตัวรออยู่บนชั้นวาง ครึ่งหนึ่งบอกต้นทุนเป็นโทเค็นก่อนติดตั้ง การเพิ่มเซิร์ฟเวอร์
   เพิ่มแค่ชื่อ ไม่ได้เพิ่มสคีมาทั้งชุด
@@ -291,7 +291,8 @@ Aetox ไม่ได้มีมนตร์วิเศษที่ทำใ�
 
 - **งานที่ต้องอ่านทั้งโปรเจกต์หรือทำต่อเนื่องยาว** → โมเดลใหญ่ได้เปรียบ
 - **งานประจำที่ทำซ้ำ** → โมเดลเล็กพอ และระบบชดเชยส่วนที่ขาดให้
-- **ใช้ได้ทั้ง Windows และ Linux** — แอป เบราว์เซอร์ และเทอร์มินัลรันได้ทั้งสองระบบ ส่วนการควบคุมโปรแกรมอื่นในเครื่องมีเฉพาะบน Windows
+- **ใช้ได้ทั้ง Windows, macOS และ Linux** — แอป เบราว์เซอร์ และเทอร์มินัลรันได้ทั้งสามระบบ ที่ยังไม่มีบน Linux: ควบคุมโปรแกรมอื่น
+  อ่านออกเสียง อัดประชุม ตัวคู่หูนอกหน้าต่างแอป ลากกรอบบนหน้าจอแล้วถาม และเปิดเองตอนเข้าเครื่อง
 
 <sub>ตัวเลขแต่ละรอบแกว่ง 1.5–2.5 จุด ต่างไม่กี่จุดจึงอ่านว่าเสมอกัน · วิธีวัดและผลทุกรอบอยู่ใน[รายงาน](docs/reports/coding-harness-1.10.0/README.md)</sub>
 
@@ -346,27 +347,31 @@ Claude Code, OpenCode และ Antigravity รับเครื่องมื
 | **Microsoft Store** | [หน้า Store](https://apps.microsoft.com/detail/9N4KKBRRSCZZ) หรือ `winget install --id=9N4KKBRRSCZZ --source=msstore` | Windows อัปเดตให้ |
 | **ตัวติดตั้ง** | [aetox-amd64-installer.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-amd64-installer.exe) | แอปโหลดให้เองเบื้องหลัง แล้วกด **รีสตาร์ทเพื่ออัปเดต** |
 | **Aetox CLI** | [aetox-cli-setup.exe](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-setup.exe) | ลงในโฟลเดอร์ผู้ใช้ ไม่ต้องใช้สิทธิ์แอดมิน เพิ่มตัวเองเข้า PATH |
+| **Aetox CLI บน macOS** | [aetox-cli-darwin-universal.tar.gz](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-cli-darwin-universal.tar.gz) แตกไฟล์แล้วรัน `./aetox-cli/aetox path add` | แตกไฟล์รุ่นใหม่ทับโฟลเดอร์เดิม |
 | **Scoop** | `scoop install https://raw.githubusercontent.com/Mikedev115/Aetox-Harness/main/scoop/aetox.json` | `scoop update aetox` |
+| **macOS** (12 ขึ้นไป ทั้งชิป Apple และ Intel) | `aetox_<เลขรุ่น>_darwin_universal.dmg` จาก [Releases](https://github.com/Mikedev115/Aetox-Harness/releases/latest) เปิดไฟล์แล้วลาก Aetox Harness ไปไว้ใน Applications | แอปโหลดให้เองเบื้องหลัง แล้วกด **รีสตาร์ทเพื่ออัปเดต** |
 | **Linux .deb** (Ubuntu 22.04+, Debian 12+) | `aetox_<เลขรุ่น>_amd64.deb` จาก [Releases](https://github.com/Mikedev115/Aetox-Harness/releases/latest) แล้ว `sudo apt install ./aetox_*_amd64.deb` | ติดตั้ง .deb รุ่นถัดไปแบบเดียวกัน แอปพาไปหน้าดาวน์โหลดให้ |
 | **Linux พกพา** | [aetox-linux-amd64-portable.tar.gz](https://github.com/Mikedev115/Aetox-Harness/releases/latest/download/aetox-linux-amd64-portable.tar.gz) แตกไว้ที่ไหนก็ได้ที่เขียนได้ | แอปโหลดให้เองเบื้องหลัง แล้วกด **รีสตาร์ทเพื่ออัปเดต** |
 
 ตัวติดตั้งยังไม่ได้เซ็นโค้ด Windows จึงอาจขึ้น **"Windows protected your PC"** ให้กด **More info → Run anyway**
-หรือใช้ตัวจาก Store ที่ Microsoft เซ็นให้ zip พกพา เรื่องแอนตี้ไวรัส และวิธีแก้เมื่ออัปเดตไม่ติด:
+หรือใช้ตัวจาก Store ที่ Microsoft เซ็นให้ แอป Mac ยังไม่ได้ notarize กับ Apple ครั้งแรกให้เปิด
+**System Settings › Privacy & Security** แล้วกด **Open Anyway** ส่วน zip พกพา เรื่องแอนตี้ไวรัส และวิธีแก้เมื่ออัปเดตไม่ติด:
 [คู่มืออัปเดต](docs/UPDATING.md)
 
 ## ความปลอดภัยและข้อมูลของคุณ
 
 - **ข้อมูลอยู่บนเครื่องคุณ** แชท ไฟล์ ข้อมูลเบราว์เซอร์ และทุกอย่างที่มันเรียนรู้อยู่บนดิสก์ของคุณ ไม่มีเซิร์ฟเวอร์ของเราคั่นกลาง
   ไม่มีการเก็บสถิติ provider บนคลาวด์เห็นเท่าที่ API ของเขาเห็นตามปกติ
-- **คีย์** ผูกกับบัญชี Windows ของคุณ และถูกตัดออกจาก log และผลลัพธ์ของเครื่องมือ
+- **คีย์** เข้ารหัสด้วยระบบของเครื่อง (Windows DPAPI, Keychain ของ macOS, keyring ของ Linux) และถูกตัดออกจาก log
+  และผลลัพธ์ของเครื่องมือ ส่วน Linux ที่ไม่มี keyring ไฟล์จะไม่ถูกเข้ารหัส แต่อ่านได้เฉพาะบัญชีคุณ
 - **คุณเลือกเองว่าให้ทำได้แค่ไหน** ถามก่อน · ถามเฉพาะที่เสี่ยง · เต็มสิทธิ์ สองระดับแรกหยุดถามก่อนเผยแพร่อะไรออกไปข้างนอก
   และก่อนปิดโปรแกรมตามชื่อ ส่วนเต็มสิทธิ์ไม่ถาม เหลือถามแค่ก่อนเปิดไฟล์ `.env` และก่อนล็อกอินเข้าเครื่องอื่นครั้งแรก
 - **การควบคุมโปรแกรมอื่นปิดไว้จนกว่าคุณจะเปิดเอง** ที่สวิตช์ *อนุญาตให้ควบคุมคอมพิวเตอร์* ในหน้า **โปรแกรม** ระหว่างที่ปิด
   โมเดลไม่มีเครื่องมือนี้เลย
-- **ไฟล์ลับถูกปฏิเสธ** `.ssh` `.aws` ที่เก็บรหัสของ Windows โปรไฟล์เบราว์เซอร์ และไฟล์คีย์ของ Aetox เอง
+- **ไฟล์ลับถูกปฏิเสธ** `.ssh` `.aws` ที่เก็บรหัสผ่านของ Windows, macOS และ Linux โปรไฟล์เบราว์เซอร์ และไฟล์คีย์ของ Aetox เอง
   ไม่มีเครื่องมือไหนเปิดได้
 - **อะไรเป็นตัวกัน** กฎพวกนี้เป็นการเช็กในโค้ดของ Aetox เอง ไม่ใช่ sandbox ของระบบปฏิบัติการ ถ้าเครื่องมีข้อมูลที่เสียไม่ได้
-  ให้ใช้ API key แยกเฉพาะ Aetox และรันใน VM หรือ Windows Sandbox
+  ให้ใช้ API key แยกเฉพาะ Aetox และรันใน VM
 
 [รายละเอียดความปลอดภัย](https://aetox-landing.pages.dev/th/safety/) · เจอช่องโหว่? [SECURITY.md](SECURITY.md) บอกวิธีแจ้งแบบส่วนตัว
 

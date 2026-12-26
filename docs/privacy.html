@@ -83,7 +83,7 @@ footer{margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); co
     <button class="lang-btn" data-lang-toggle aria-label="Switch language">TH</button>
   </div>
   <h1 data-i18n="pv_title">Privacy Policy</h1>
-  <p class="date" data-i18n="pv_last">Last updated 20 December 2026</p>
+  <p class="date" data-i18n="pv_last">Last updated 26 December 2026</p>
 </header>
 
 <div class="card">
@@ -103,20 +103,21 @@ footer{margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); co
 </ul>
 
 <h2 data-i18n="pv_store_title">What is stored on your machine</h2>
-<p data-i18n="pv_store_intro">All of it lives in <code>%AppData%\aetox</code> on your own computer. Nothing is synced anywhere.</p>
+<p data-i18n="pv_store_intro">All of it lives in one data folder on your own computer: <code>%AppData%\aetox</code> on Windows, <code>~/Library/Application Support/aetox</code> on macOS, <code>~/.config/aetox</code> on Linux. Nothing is synced anywhere.</p>
 <ul>
   <li data-i18n="pv_store_1">Conversations and history</li>
   <li data-i18n="pv_store_2">Per-project memory you asked the agent to keep</li>
   <li data-i18n="pv_store_3">Settings, the permissions you granted, and hooks</li>
-  <li data-i18n="pv_store_4">Provider API keys and tokens, <strong>encrypted with Windows DPAPI</strong> and tied to your
-      Windows user account, so another user on the same machine cannot decrypt them</li>
+  <li data-i18n="pv_store_4">Provider API keys and tokens, <strong>encrypted</strong>: with Windows DPAPI on Windows, with a
+      key held in the Keychain on macOS, and with a key held in the desktop's keyring (Secret Service)
+      on Linux. A Linux machine with no keyring keeps the file readable by your user only (0600), not encrypted</li>
   <li data-i18n="pv_store_5">Optional components you chose to install, such as Tesseract, poppler, ffmpeg and the
       speech model</li>
   <li data-i18n="pv_store_6"><strong>Your own usage statistics</strong>, such as tokens spent and tool calls made, kept
       so that you can look back at them inside the app. They stay on your machine. They are not
       sent to the developer and are not sent anywhere else</li>
 </ul>
-<p data-i18n="pv_store_end">Deleting that folder, or uninstalling the app, removes all of it.</p>
+<p data-i18n="pv_store_end">Deleting that folder removes all of it. Uninstalling the app does not delete the folder by itself.</p>
 
 <h2 data-i18n="pv_leave_title">What leaves your machine, and to whom</h2>
 <p data-i18n="pv_leave_intro">Aetox reaches the network in exactly these six cases, and every one of them follows from
@@ -195,7 +196,7 @@ the internet. A young child should have an adult nearby, the same as with any br
 window.AETOX_I18N = {
   th: {
     pv_title: "นโยบายความเป็นส่วนตัว",
-    pv_last: "ปรับปรุงล่าสุด 20 ธันวาคม 2026",
+    pv_last: "ปรับปรุงล่าสุด 26 ธันวาคม 2026",
     pv_lede: "<strong>สรุปหนึ่งบรรทัด:</strong> Aetox ทำงานบนเครื่องของคุณ ผู้พัฒนาไม่มีเซิร์ฟเวอร์ที่รับบทสนทนา ไฟล์ หรือคีย์ของคุณ และไม่มีการเก็บสถิติการใช้งานใด ๆ ทั้งสิ้น",
     pv_no_title: "สิ่งที่ Aetox ไม่ทำ",
     pv_no_1: "ไม่ส่งสถิติการใช้งานของคุณออกจากเครื่อง สถิติมีอยู่ แต่อยู่กับคุณ ดูหัวข้อถัดไป",
@@ -203,14 +204,14 @@ window.AETOX_I18N = {
     pv_no_3: "ผู้พัฒนาไม่ได้ดำเนินการเซิร์ฟเวอร์ใดที่รับข้อความ ไฟล์ หรือคีย์ของคุณ",
     pv_no_4: "ไม่มีการขายหรือแบ่งปันข้อมูลของคุณให้ใคร เพราะไม่มีข้อมูลของคุณอยู่ที่เรา",
     pv_store_title: "สิ่งที่เก็บไว้บนเครื่องของคุณ",
-    pv_store_intro: "ทั้งหมดอยู่ในโฟลเดอร์ <code>%AppData%\\aetox</code> บนเครื่องของคุณเอง ไม่มีการซิงก์ไปที่ไหน",
+    pv_store_intro: "ทั้งหมดอยู่ในโฟลเดอร์ข้อมูลบนเครื่องของคุณเอง: Windows <code>%AppData%\\aetox</code> · macOS <code>~/Library/Application Support/aetox</code> · Linux <code>~/.config/aetox</code> ไม่มีการซิงก์ไปที่ไหน",
     pv_store_1: "บทสนทนาและประวัติการทำงาน",
     pv_store_2: "ความจำต่อโปรเจกต์ที่คุณให้เอเจนจำ",
     pv_store_3: "การตั้งค่า สิทธิ์ที่คุณอนุมัติ และฮุก",
-    pv_store_4: "API key และโทเคนของผู้ให้บริการ <strong>ถูกเข้ารหัสด้วย Windows DPAPI</strong> ซึ่งผูกกับบัญชีผู้ใช้ Windows ของคุณ ผู้ใช้อื่นบนเครื่องเดียวกันถอดรหัสไม่ได้",
+    pv_store_4: "API key และโทเคนของผู้ให้บริการ <strong>ถูกเข้ารหัส</strong>: Windows ใช้ DPAPI, macOS เก็บกุญแจใน Keychain, Linux เก็บกุญแจใน keyring ของเดสก์ท็อป (Secret Service) ส่วน Linux ที่ไม่มี keyring ไฟล์จะไม่ถูกเข้ารหัส แต่อ่านได้เฉพาะบัญชีคุณ (0600)",
     pv_store_5: "โปรแกรมเสริมที่คุณเลือกติดตั้ง เช่น Tesseract, poppler, ffmpeg และโมเดลถอดเสียง",
     pv_store_6: "<strong>สถิติการใช้งานของคุณเอง</strong> เช่น จำนวนโทเคนที่ใช้ไปและการเรียกใช้เครื่องมือ บันทึกไว้เพื่อให้คุณเปิดดูย้อนหลังได้ในแอป เก็บอยู่ในเครื่องคุณเท่านั้น ไม่ถูกส่งมาให้ผู้พัฒนาและไม่ถูกส่งไปที่ใด",
-    pv_store_end: "ลบทั้งหมดได้ด้วยการลบโฟลเดอร์นั้นทิ้ง หรือถอนการติดตั้งแอป",
+    pv_store_end: "ลบโฟลเดอร์นั้นแล้วทุกอย่างหายไป การถอนแอปอย่างเดียวไม่ได้ลบโฟลเดอร์ให้",
     pv_leave_title: "สิ่งที่ออกจากเครื่อง และไปหาใคร",
     pv_leave_intro: "Aetox ต่อออกไปข้างนอกในหกกรณีนี้เท่านั้น และทุกกรณีเป็นผลจากสิ่งที่คุณสั่งหรือตั้งค่าไว้",
     pv_c1_title: "1. ผู้ให้บริการโมเดลที่คุณตั้งค่าเอง",
