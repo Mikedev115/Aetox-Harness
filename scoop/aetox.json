@@ -1,9 +1,9 @@
 {
-    "version": "1.11.111",
+    "version": "1.11.112",
     "description": "Aetox — AI agent desktop: architecture that expands any model's capability (image/video OCR, offline speech transcription, agent-driven browser)",
     "homepage": "https://github.com/Mikedev115/Aetox-Harness",
     "license": "Proprietary",
-    "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.111/aetox-windows-amd64-portable.zip",
+    "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.112/aetox-windows-amd64-portable.zip",
     "hash": "f557f2c7f94aee8243021a15e296f30aa4602c54b02f69b3aa93027d5681565a",
     "shortcuts": [
         ["aetox.exe", "Aetox Harness"]
@@ -11,6 +11,6 @@
     "notes": "Portable build: WebView2 runtime is preinstalled on Windows 11. Tesseract, poppler, ffmpeg and whisper.cpp are not bundled with either channel; Aetox downloads them itself, only for a capability you tick (image_ocr, video_ocr, pdf_read, audio_transcribe), each pinned to an immutable tag and SHA256-verified. Speech transcription also needs a ggml model file, fetched the same way. Nothing is fetched without asking.",
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.111/aetox-windows-amd64-portable.zip"
+        "url": "https://github.com/Mikedev115/Aetox-Harness/releases/download/v1.11.112/aetox-windows-amd64-portable.zip"
     }
 }
